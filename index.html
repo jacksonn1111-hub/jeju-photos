@@ -115,6 +115,31 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:56px 20px 70px}
 .modal .opts button:hover{background:var(--accent);color:#fff}
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
 .v-who{font-size:12px;color:#e9b48f;margin-left:6px}
+.vbtn.has{box-shadow:inset 0 0 0 2px #e9b48f}
+.note{flex:none;background:#1b1816;border-top:1px solid #2b2622;padding:12px 16px;display:none;max-height:46vh;overflow-y:auto}
+.note.open{display:block}
+.note-in{max-width:760px;margin:0 auto;display:grid;gap:12px}
+.note h5{margin:0;font-size:13px;color:#e9b48f;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.note h5 small{color:#8f857c;font-weight:400}
+.note textarea{width:100%;min-height:74px;resize:vertical;background:#262220;color:#f3ede6;border:1px solid #3a332e;border-radius:12px;padding:10px 12px;font:14px/1.5 var(--sans)}
+.note textarea:focus{outline:none;border-color:#e9b48f}
+.note .other{background:#262220;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.55;white-space:pre-wrap;color:#e8e0d8}
+.note .other.empty{color:#7d746c;font-size:13px}
+.qchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.qchips button{border:1px solid #3a332e;background:transparent;color:#cfc6bd;font-size:12px;padding:4px 9px;border-radius:999px}
+.qchips button:hover{border-color:#e9b48f;color:#fff}
+.ph .pen{position:absolute;left:5px;top:5px;font-size:10.5px;font-weight:600;color:#fff;background:rgba(40,30,25,.75);border-radius:999px;padding:1px 6px}
+.req{display:grid;gap:12px}
+.req-row{display:grid;grid-template-columns:120px 1fr;gap:14px;background:var(--paper);border-radius:14px;padding:10px;box-shadow:0 1px 2px rgba(60,40,20,.06)}
+.req-row button{border:0;padding:0;background:#e9e1d7;border-radius:10px;overflow:hidden;aspect-ratio:3/4}
+.req-row button img{width:100%;height:100%;object-fit:cover}
+.req-row .meta{font-size:12px;color:var(--sub);margin-bottom:6px}
+.req-row .meta b{color:var(--ink);font-size:13.5px;font-family:var(--serif)}
+.req-row .n{font-size:13.5px;line-height:1.55;white-space:pre-wrap;margin:4px 0}
+.req-row .n i{font-style:normal;font-size:11.5px;font-weight:600;color:var(--accent);margin-right:6px}
+.req-row .n.none{color:#b5aa9f;font-size:12.5px}
+.viewtog{display:flex;gap:6px;margin:-4px 0 16px}
+@media(max-width:600px){.req-row{grid-template-columns:92px 1fr;gap:10px}}
 @media(max-width:600px){
  .hero{padding:44px 16px 26px}.wrap{padding:0 14px}
  .grid{grid-template-columns:1fr 1fr;gap:10px}
@@ -137,7 +162,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:56px 20px 70px}
 <p class="notice wrap" id="notice">사진이 보이지 않으면, 사진 폴더 공유를 받은 구글 계정으로 <b>drive.google.com</b>에 로그인한 뒤 이 페이지를 새로고침해 주세요.</p>
 <nav class="tabs"><div class="wrap" id="tabs"></div></nav>
 <main class="wrap" id="home"></main>
-<footer>← → 키로 넘기기 · F 키로 찜하기 · 폰에서는 옆으로 밀어서 넘겨요</footer>
+<footer>← → 키로 넘기기 · F 키로 찜하기 · N 키로 보정 요청 쓰기 · 폰에서는 옆으로 밀어서 넘겨요</footer>
 
 <section class="sheet" id="sheet">
  <div class="sheet-top"><div class="wrap"><button class="back" id="sheetBack" aria-label="뒤로">←</button><div class="sheet-title"><small id="sheetDay"></small><b id="sheetName"></b></div></div>
@@ -147,10 +172,11 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:56px 20px 70px}
 
 <section class="viewer" id="viewer">
  <div class="v-top"><button class="vbtn" id="vClose" aria-label="닫기">✕</button><div class="t"><b id="vTitle"></b><small id="vSub"></small></div>
-  <button class="vbtn" id="vLike">♡</button><button class="vbtn" id="vOpen" title="드라이브에서 열기">↗</button></div>
+  <button class="vbtn" id="vNote" title="보정 요청 (N)">✎ 보정</button><button class="vbtn" id="vLike">♡</button><button class="vbtn" id="vOpen" title="드라이브에서 열기">↗</button></div>
  <div class="stage" id="stage"><img id="vImg" alt=""><canvas id="vCv"></canvas>
   <div class="v-msg" id="vMsg"></div>
   <button class="arrow l" id="vPrev" aria-label="이전">‹</button><button class="arrow r" id="vNext" aria-label="다음">›</button></div>
+ <div class="note" id="note"><div class="note-in" id="noteIn"></div></div>
  <div class="strip" id="strip"></div>
 </section>
 <div class="toast" id="toast"></div>
@@ -170,13 +196,20 @@ const API='https://script.google.com/macros/s/AKfycbxkjkhG7Na4RsgVbw9CoBjzf5mjzV
 let me=localStorage.getItem('jeju_who');
 const remote=new Map();           // fn -> Set(who)
 const pending=new Map();          // fn -> {on,t}
+const notes=new Map();            // fn -> {who:text}
+const npend=new Map();            // fn -> {text,t}  (내 메모, 저장 대기)
+const noteOf=(fn,w)=>{if(w===me&&npend.has(fn))return npend.get(fn).text;return (notes.get(fn)||{})[w]||''};
+const hasNote=fn=>WHO.some(w=>noteOf(fn,w).trim());
 const likers=fn=>{const s=new Set(remote.get(fn)||[]);const p=pending.get(fn);if(p&&me){p.on?s.add(me):s.delete(me)}return s};
 const fav={has:fn=>likers(fn).has(me),get size(){return all.filter(a=>likers(a.fn).has(me)).length}};
 let syncOk=null;
 async function sync(){try{const r=await fetch(API+'?t='+Date.now());const j=await r.json();remote.clear();j.favs.forEach(([w,fn])=>{if(!remote.has(fn))remote.set(fn,new Set());remote.get(fn).add(w)});
+ notes.clear();(j.notes||[]).forEach(([w,fn,tx])=>{if(!notes.has(fn))notes.set(fn,{});notes.get(fn)[w]=tx});
+ for(const [fn,p] of npend){if(!p.sending&&(Date.now()-p.t>30000||noteOf2(fn)===p.text))npend.delete(fn)}
  const now=Date.now();for(const [fn,p] of pending){if(now-p.t>20000||remote.has(fn)&&remote.get(fn).has(me)===p.on)pending.delete(fn)}
  syncOk=true}catch(e){syncOk=false}refreshMarks()}
-function send(items){return fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({items})}).catch(()=>{syncOk=false;renderWho()})}
+const noteOf2=fn=>(notes.get(fn)||{})[me]||'';
+function send(items,nts){return fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({items:items||[],notes:nts||[]})}).catch(()=>{syncOk=false;renderWho()})}
 function metaOf(a){return {place:S[a.pi].name,scene:S[a.pi].subs[a.ci].name}}
 function setMe(w){me=w;localStorage.setItem('jeju_who',w);$('whoModal').style.display='none';
  const old=JSON.parse(localStorage.getItem('jeju_fav')||'[]');
@@ -185,13 +218,14 @@ function setMe(w){me=w;localStorage.setItem('jeju_who',w);$('whoModal').style.di
  refreshMarks()}
 function renderWho(){const b=$('whoBar');if(!b)return;b.innerHTML=me?'<span class="dot '+(syncOk===true?'ok':syncOk===false?'err':'')+'"></span><span><b>'+me+'</b>(으)로 보는 중'+(syncOk===false?' · 연결 끊김':' · 실시간 공유')+'</span><button id="whoChange">바꾸기</button>':'';
  const c=$('whoChange');if(c)c.onclick=()=>{$('whoModal').style.display='flex'}}
-let favFilter='any';
+let favFilter='any',favView='list';
 const likesHtml=fn=>{const L=likers(fn);return L.size===2?'<i class="both">♥ 둘 다</i>':[...L].map(w=>'<i>♥ '+w+'</i>').join('')};
 function refreshMarks(){renderWho();renderTabs();
  document.querySelectorAll('.ph').forEach(b=>{const a=all[+b.dataset.k];const L=likers(a.fn);let el=b.querySelector('.likes');
-  const html=likesHtml(a.fn);if(el.innerHTML!==html)el.innerHTML=html});
+  const html=likesHtml(a.fn);if(el.innerHTML!==html)el.innerHTML=html;
+  let pn=b.querySelector('.pen');if(hasNote(a.fn)&&!pn){pn=document.createElement('span');pn.className='pen';pn.textContent='✎';b.appendChild(pn)}else if(!hasNote(a.fn)&&pn)pn.remove()});
  if(curDay==='fav'&&curPlace<0&&!vOpen){const y=window.scrollY;renderHome();window.scrollTo(0,y)}
- if(vOpen)updLike()}
+ if(vOpen){updLike();renderNote(false)}}
 const isVid=fn=>/\.mov$/i.test(fn);
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),1600)};
 
@@ -202,7 +236,7 @@ let curDay='all';
 function coverOf(p){const its=p.subs.flatMap(s=>s.items).filter(i=>!isVid(i[1]));return (its[Math.floor(its.length*0.35)]||p.subs[0].items[0])[0]}
 function renderTabs(){const t=$('tabs');t.innerHTML='';
  const mk=(key,label,cls)=>{const b=document.createElement('button');b.className='tab'+(cls?' '+cls:'')+(curDay===key?' on':'');b.textContent=label;b.onclick=()=>{curDay=key;renderTabs();renderHome();window.scrollTo({top:$('home').offsetTop-60,behavior:'smooth'})};t.appendChild(b)};
- mk('all','전체');days.forEach(d=>mk(d,(dayLabel[d]||d).split(' · ')[0]));mk('fav','♥ 찜 '+all.filter(a=>likers(a.fn).size).length,'fav')}
+ mk('all','전체');days.forEach(d=>mk(d,(dayLabel[d]||d).split(' · ')[0]));mk('fav','♥ 찜 · 보정 '+all.filter(a=>likers(a.fn).size||hasNote(a.fn)).length,'fav')}
 function renderHome(){const h=$('home');h.innerHTML='';
  if(curDay==='fav')return renderFav(h);
  days.filter(d=>curDay==='all'||curDay===d).forEach(d=>{
@@ -218,22 +252,34 @@ function renderHome(){const h=$('home');h.innerHTML='';
    c.onclick=()=>openPlace(pi,true);g.appendChild(c)});
   sec.appendChild(g);h.appendChild(sec)})}
 function renderFav(h){
- const F={both:a=>likers(a.fn).size===2,'정호':a=>likers(a.fn).has('정호'),'수정':a=>likers(a.fn).has('수정'),any:a=>likers(a.fn).size>0};
+ const F={both:a=>likers(a.fn).size===2,'정호':a=>likers(a.fn).has('정호'),'수정':a=>likers(a.fn).has('수정'),any:a=>likers(a.fn).size>0||hasNote(a.fn)};
  const L=all.filter(F[favFilter]);
  const sec=document.createElement('section');sec.className='day';
- sec.innerHTML='<div class="day-head"><h2>찜한 사진</h2><span>'+L.length+'장</span></div>';
+ sec.innerHTML='<div class="day-head"><h2>찜 · 보정 요청</h2><span>'+L.length+'장</span></div>';
  const fl=document.createElement('div');fl.className='filters';
- [['both','♥♥ 둘 다'],['정호','정호'],['수정','수정'],['any','한 명이라도']].forEach(([k,l])=>{const b=document.createElement('button');b.className='tab'+(favFilter===k?' on':'');b.textContent=l+' '+all.filter(F[k]).length;b.onclick=()=>{favFilter=k;renderHome()};fl.appendChild(b)});
+ [['both','♥♥ 둘 다 찜'],['정호','정호 찜'],['수정','수정 찜'],['any','전체 (찜 + 보정 요청)']].forEach(([k,l])=>{const b=document.createElement('button');b.className='tab'+(favFilter===k?' on':'');b.textContent=l+' '+all.filter(F[k]).length;b.onclick=()=>{favFilter=k;renderHome()};fl.appendChild(b)});
  sec.appendChild(fl);
  if(!L.length){sec.innerHTML+='<div class="empty">'+(favFilter==='both'?'아직 둘 다 찜한 사진이 없어요.':'아직 찜한 사진이 없어요.')+'<br>사진을 크게 보고 ♡ 를 눌러 보세요.</div>';sec.querySelectorAll('.filters .tab').forEach((b,i)=>b.onclick=fl.children[i].onclick);h.appendChild(sec);return}
  const box=document.createElement('div');box.className='copybox';
- const txt=L.map(a=>S[a.pi].name+' / '+S[a.pi].subs[a.ci].name+'\t'+a.fn+'\t'+[...likers(a.fn)].join(',')).join('\n');
- box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>파일 이름 목록</b><button class="pill">복사하기</button></div><textarea readonly></textarea>';
+ const txt=L.map(a=>{const ns=WHO.map(w=>noteOf(a.fn,w).trim()?w+': '+noteOf(a.fn,w).trim().replace(/\n/g,' / '):'').filter(Boolean);
+  return a.fn+'\t'+S[a.pi].name+' / '+S[a.pi].subs[a.ci].name+'\t'+[...likers(a.fn)].join(',')+(ns.length?'\n   보정: '+ns.join('  |  '):'')}).join('\n');
+ box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>보정 맡길 목록 (파일명 · 장소 · 찜 · 보정 요청)</b><button class="pill">복사하기</button></div><textarea readonly></textarea>';
  box.querySelector('textarea').value=txt;box.querySelector('.pill').onclick=()=>{navigator.clipboard.writeText(txt).then(()=>toast('복사했어요'),()=>{box.querySelector('textarea').select();document.execCommand('copy');toast('복사했어요')})};
- sec.appendChild(box);sec.appendChild(photoGrid(L));h.appendChild(sec)}
+ const tg=document.createElement('div');tg.className='viewtog';
+ [['list','보정 요청서로 보기'],['grid','사진만 보기']].forEach(([k,l])=>{const b=document.createElement('button');b.className='tab'+(favView===k?' on':'');b.textContent=l;b.onclick=()=>{favView=k;renderHome()};tg.appendChild(b)});
+ sec.appendChild(box);sec.appendChild(tg);
+ if(favView==='grid')sec.appendChild(photoGrid(L));
+ else{const lst=document.createElement('div');lst.className='req';const ks=L.map(a=>a.k);
+  L.forEach(a=>{const r=document.createElement('div');r.className='req-row';
+   const ns=WHO.map(w=>{const tx=noteOf(a.fn,w).trim();return '<div class="n'+(tx?'':' none')+'"><i>'+w+'</i>'+(tx?esc(tx):'보정 요청 없음')+'</div>'}).join('');
+   r.innerHTML='<button><img loading="lazy" alt="" src="'+U(a.id,300)+'"></button><div><div class="meta"><b>'+S[a.pi].name+'</b> · '+S[a.pi].subs[a.ci].name+'<br>'+a.fn+' · '+([...likers(a.fn)].map(w=>'♥'+w).join(' '))+'</div>'+ns+'</div>';
+   r.querySelector('button').onclick=()=>{openViewer(a.k,ks);openNote(true)};lst.appendChild(r)});
+  sec.appendChild(lst)}
+ h.appendChild(sec)}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function photoGrid(list){const g=document.createElement('div');g.className='photos';
  list.forEach(a=>{const b=document.createElement('button');b.className='ph';b.dataset.k=a.k;
-  b.innerHTML='<img loading="lazy" alt="" src="'+U(a.id,400)+'"><span class="likes">'+likesHtml(a.fn)+'</span>'+(isVid(a.fn)?'<span class="vid">▶ 영상</span>':'');
+  b.innerHTML='<img loading="lazy" alt="" src="'+U(a.id,400)+'"><span class="likes">'+likesHtml(a.fn)+'</span>'+(hasNote(a.fn)?'<span class="pen">✎</span>':'')+(isVid(a.fn)?'<span class="vid">▶ 영상</span>':'');
   b.onclick=()=>openViewer(a.k,list.map(x=>x.k));g.appendChild(b)});return g}
 let noticed=false;function showNotice(){if(noticed)return;noticed=true;$('notice').style.display='block'}
 
@@ -260,13 +306,13 @@ $('sheetBack').onclick=()=>history.back();
 let seq=[],pos=0,tok=0,vOpen=false;
 const ld=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
 function openViewer(k,list){seq=list;pos=Math.max(0,list.indexOf(k));$('viewer').style.display='flex';vOpen=true;buildStrip();show();history.pushState({v:'viewer'},'')}
-function closeViewer(){$('viewer').style.display='none';vOpen=false;
+function closeViewer(){flushNote();$('viewer').style.display='none';vOpen=false;
  refreshMarks()}
 function buildStrip(){const st=$('strip');st.innerHTML='';seq.forEach((k,i)=>{const im=new Image();im.loading='lazy';im.src=U(all[k].id,160);im.onclick=()=>{pos=i;show()};st.appendChild(im)})}
-function show(){const a=all[seq[pos]],p=S[a.pi],sc=p.subs[a.ci],my=++tok,img=$('vImg'),cv=$('vCv');
+function show(){if(typeof flushNote==='function')flushNote();const a=all[seq[pos]],p=S[a.pi],sc=p.subs[a.ci],my=++tok,img=$('vImg'),cv=$('vCv');
  $('vTitle').textContent=p.name+(sc.name?' · '+sc.name:'');
  $('vSub').textContent=(pos+1)+' / '+seq.length+'   '+(a.t?(a.d+' '+a.t):'')+(isVid(a.fn)?'   ▶ 영상은 ↗ 버튼으로 재생':'');
- updLike();
+ updLike();renderNote(true);
  $('vMsg').style.display='none';
  const sm=ld(U(a.id,400)),lg=ld(U(a.id,1800));
  sm.then(s=>{if(my!==tok)return;cv.style.display='none';img.className='soft';img.src=s.src;img.style.display=''}).catch(()=>{});
@@ -280,7 +326,29 @@ function updLike(){const a=all[seq[pos]];if(!a)return;const L=likers(a.fn),mine=
  $('vLike').textContent=mine?'♥':'♡';$('vLike').classList.toggle('liked',mine);
  $('vSub').dataset.base=$('vSub').dataset.base||'';const w=L.has(other)?'  ♥ '+other+'도 찜':'';
  let s=$('vSub').querySelector('.v-who');if(!s){s=document.createElement('span');s.className='v-who';$('vSub').appendChild(s)}s.textContent=w}
-const step=d=>{const n=pos+d;if(n<0||n>=seq.length){toast(n<0?'첫 사진이에요':'마지막 사진이에요');return}pos=n;show()};
+const QUICK=['피부 톤 정리','잡티 제거','얼굴 라인','눈 밑 정리','몸 라인 자연스럽게','배경 사람 지우기','하늘 색감','전체 밝게','따뜻한 톤','차분한 톤','수평 맞추기','드레스 주름 정리'];
+let noteOpen=window.innerWidth>900&&localStorage.getItem('jeju_note')!=='0';
+function openNote(v){noteOpen=v;localStorage.setItem('jeju_note',v?'1':'0');renderNote(true)}
+let saveT=null;
+function saveNote(fn,text,now){const a=all.find(x=>x.fn===fn);npend.set(fn,{text,t:Date.now()});clearTimeout(saveT);$('nStat')&&($('nStat').textContent='저장 중…');
+ const go=()=>{const p=npend.get(fn);if(!p)return;p.sending=true;send([], [Object.assign({who:me,fn,note:p.text},metaOf(a))]).then(()=>{p.sending=false;p.t=Date.now();const s=$('nStat');if(s&&curFn()===fn)s.textContent='저장됨 ✓';setTimeout(sync,1500)})};
+ if(now)go();else saveT=setTimeout(go,1200)}
+const curFn=()=>vOpen&&all[seq[pos]]?all[seq[pos]].fn:null;
+function renderNote(force){const box=$('note');$('vNote').classList.toggle('has',!!(vOpen&&all[seq[pos]]&&hasNote(all[seq[pos]].fn)));
+ box.classList.toggle('open',noteOpen);if(!noteOpen||!vOpen)return;const a=all[seq[pos]];const inner=$('noteIn');
+ const ta=$('nMine');if(!force&&ta&&ta.dataset.fn===a.fn){ // 내 칸은 그대로 두고 상대 메모만 갱신
+  WHO.filter(w=>w!==me).forEach(w=>{const o=inner.querySelector('[data-w="'+w+'"]');const tx=noteOf(a.fn,w).trim();if(o){o.className='other'+(tx?'':' empty');o.textContent=tx||'아직 보정 요청이 없어요'}});return}
+ if(!me){inner.innerHTML='<h5>먼저 이름을 골라 주세요</h5>';return}
+ const others=WHO.filter(w=>w!==me);
+ inner.innerHTML='<div><h5><span>✎ '+me+'의 보정 요청</span><small id="nStat"></small></h5><textarea id="nMine" placeholder="이 사진을 어떻게 보정하면 좋을지 적어 주세요. 예) 얼굴 톤 밝게, 왼쪽 뒤 사람 지우기, 하늘 더 파랗게"></textarea><div class="qchips" id="qchips"></div></div>'+
+  others.map(w=>{const tx=noteOf(a.fn,w).trim();return '<div><h5><span>✎ '+w+'의 보정 요청</span></h5><div class="'+(tx?'other':'other empty')+'" data-w="'+w+'"></div></div>'}).join('');
+ others.forEach(w=>{const tx=noteOf(a.fn,w).trim();inner.querySelector('[data-w="'+w+'"]').textContent=tx||'아직 보정 요청이 없어요'});
+ const t=$('nMine');t.value=noteOf(a.fn,me);t.dataset.fn=a.fn;
+ t.oninput=()=>saveNote(a.fn,t.value,false);t.onblur=()=>{if(npend.has(a.fn)&&!npend.get(a.fn).sending)saveNote(a.fn,t.value,true)};
+ const qc=$('qchips');QUICK.forEach(q=>{const b=document.createElement('button');b.textContent='+ '+q;b.onclick=()=>{t.value=(t.value.trim()?t.value.replace(/\s*$/,'')+', ':'')+q;saveNote(a.fn,t.value,false);t.focus()};qc.appendChild(b)})}
+$('vNote').onclick=()=>openNote(!noteOpen);
+const flushNote=()=>{const t=$('nMine');if(t&&npend.has(t.dataset.fn)&&!npend.get(t.dataset.fn).sending){clearTimeout(saveT);saveNote(t.dataset.fn,t.value,true)}};
+const step=d=>{flushNote();const n=pos+d;if(n<0||n>=seq.length){toast(n<0?'첫 사진이에요':'마지막 사진이에요');return}pos=n;show()};
 function like(){if(!me){$('whoModal').style.display='flex';return}const a=all[seq[pos]];const on=!likers(a.fn).has(me);
  pending.set(a.fn,{on,t:Date.now()});send([Object.assign({who:me,fn:a.fn,on},metaOf(a))]).then(()=>setTimeout(sync,2000));
  toast(on?'찜했어요 ♥':'찜을 해제했어요');updLike();renderTabs()}
@@ -290,7 +358,9 @@ let sx=null,sy=null;const stg=$('stage');
 stg.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 stg.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1);else if(dy>90&&Math.abs(dy)>Math.abs(dx))history.back();sx=null});
-document.addEventListener('keydown',e=>{if(!vOpen){if(e.key==='Escape'&&curPlace>=0)history.back();return}
+document.addEventListener('keydown',e=>{if(/TEXTAREA|INPUT/.test(e.target.tagName)){if(e.key==='Escape')e.target.blur();return}
+ if(vOpen&&(e.key==='n'||e.key==='N')){openNote(!noteOpen);return}
+ if(!vOpen){if(e.key==='Escape'&&curPlace>=0)history.back();return}
  if(e.key==='ArrowRight'){e.preventDefault();step(1)}else if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}
  else if(e.key==='f'||e.key==='F')like();else if(e.key==='Escape')history.back()});
 window.addEventListener('popstate',()=>{if(vOpen)closeViewer();else if(curPlace>=0)closePlace()});
