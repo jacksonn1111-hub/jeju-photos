@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>우리의 제주 · 2026 겨울</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#f6f1ea;--paper:#fffdf9;--ink:#2a2420;--sub:#8b8077;--line:#e7ded3;--accent:#b4573f;--accent-soft:#f3e2da;--serif:"Gowun Batang",serif;--sans:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans)}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* hero */
+.hero{text-align:center;padding:64px 20px 36px}
+.eyebrow{letter-spacing:.32em;font-size:11px;color:var(--sub);text-transform:uppercase}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(34px,6vw,54px);margin:14px 0 10px;letter-spacing:-.01em}
+.hero p{color:var(--sub);margin:0}
+.stats{display:flex;justify-content:center;gap:28px;margin-top:26px}
+.stats b{display:block;font-family:var(--serif);font-size:24px;font-weight:700}
+.stats span{font-size:12px;color:var(--sub)}
+/* tabs */
+.tabs{position:sticky;top:0;z-index:5;background:rgba(246,241,234,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line);background:var(--paper);padding:7px 14px;border-radius:999px;font-size:13px;white-space:nowrap}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tab.fav{margin-left:auto;color:var(--accent);border-color:var(--accent-soft);background:var(--accent-soft)}
+/* days */
+.day{padding:40px 0 8px}
+.day-head{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+.day-head h2{font-family:var(--serif);font-size:26px;margin:0}
+.day-head span{color:var(--sub);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{display:flex;flex-direction:column;justify-content:flex-start;align-self:start;width:100%;background:var(--paper);border:0;padding:0;border-radius:18px;overflow:hidden;text-align:left;box-shadow:0 1px 2px rgba(60,40,20,.06),0 8px 24px rgba(60,40,20,.06);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(60,40,20,.08),0 14px 34px rgba(60,40,20,.12)}
+.cover{width:100%;aspect-ratio:4/5;background:#e9e1d7;position:relative;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .cover img{transform:scale(1.04)}
+.count{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.45);color:#fff;font-size:12px;padding:3px 9px;border-radius:999px;backdrop-filter:blur(6px)}
+.card-body{width:100%;padding:14px 16px 16px}
+.card-body h3{font-family:var(--serif);font-size:18px;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:11.5px;color:var(--sub);background:var(--bg);padding:3px 8px;border-radius:999px}
+footer{text-align:center;color:var(--sub);font-size:12px;padding:56px 20px 70px}
+/* place sheet */
+.sheet{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;display:none;animation:up .28s ease}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.sheet-top{position:sticky;top:0;z-index:2;background:rgba(246,241,234,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.sheet-top .wrap{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
+.back{border:0;background:var(--paper);width:38px;height:38px;border-radius:50%;font-size:18px;box-shadow:0 1px 3px rgba(0,0,0,.08);flex:none}
+.sheet-title{min-width:0}
+.sheet-title small{color:var(--sub);font-size:12px;display:block}
+.sheet-title b{font-family:var(--serif);font-size:20px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scene-nav{display:flex;gap:6px;overflow-x:auto;padding:0 20px 12px;max-width:1120px;margin:0 auto;scrollbar-width:none}
+.scene-nav::-webkit-scrollbar{display:none}
+.scene{padding:26px 0 6px}
+.scene h4{font-family:var(--serif);font-size:18px;margin:0 0 12px;display:flex;align-items:baseline;gap:8px}
+.scene h4 span{font-family:var(--sans);font-size:12px;color:var(--sub);font-weight:400}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.ph{position:relative;aspect-ratio:3/4;border:0;padding:0;background:#e9e1d7;border-radius:10px;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph .heart{position:absolute;right:6px;top:6px;color:#fff;font-size:15px;text-shadow:0 1px 4px rgba(0,0,0,.5);display:none}
+.ph.faved .heart{display:block}
+.ph .vid{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.5);color:#fff;font-size:11px;padding:2px 7px;border-radius:999px}
+.next-place{display:block;margin:40px auto 60px;border:1px solid var(--line);background:var(--paper);padding:14px 22px;border-radius:999px}
+/* viewer */
+.viewer{position:fixed;inset:0;z-index:40;background:#0f0d0c;color:#f3ede6;display:none;flex-direction:column;animation:fade .2s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.v-top{display:flex;align-items:center;gap:10px;padding:12px 14px;padding-top:max(12px,env(safe-area-inset-top))}
+.v-top .t{flex:1;min-width:0}
+.v-top .t b{font-family:var(--serif);font-size:16px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-top .t small{color:#a59a90;font-size:12px}
+.vbtn{border:0;background:rgba(255,255,255,.1);color:#fff;height:38px;min-width:38px;padding:0 12px;border-radius:999px;font-size:14px}
+.vbtn:hover{background:rgba(255,255,255,.18)}
+.vbtn.liked{background:var(--accent)}
+.stage{flex:1;position:relative;min-height:0;touch-action:pan-y}
+.stage img,.stage canvas{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%}
+.stage img.soft{width:100%;height:100%;object-fit:contain;filter:blur(2px)}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.08);color:#fff;width:48px;height:48px;border-radius:50%;font-size:22px}
+.arrow:hover{background:rgba(255,255,255,.2)}
+.arrow.l{left:14px}.arrow.r{right:14px}
+.v-msg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;color:#bbb;padding:30px;line-height:1.7}
+.strip{display:flex;gap:5px;overflow-x:auto;padding:10px 14px;padding-bottom:max(10px,env(safe-area-inset-bottom));scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip img{height:58px;width:44px;object-fit:cover;border-radius:6px;opacity:.45;flex:none;cursor:pointer;border:2px solid transparent}
+.strip img.on{opacity:1;border-color:#e9b48f}
+/* fav panel */
+.copybox{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;margin:24px 0}
+.copybox textarea{width:100%;height:120px;border:1px solid var(--line);border-radius:10px;padding:10px;font:12px/1.5 ui-monospace,monospace;background:var(--bg);color:var(--ink)}
+.pill{border:0;background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-size:13px}
+.empty{text-align:center;color:var(--sub);padding:60px 0}
+.notice{display:none;background:var(--accent-soft);color:#7a3a28;padding:12px 16px;border-radius:12px;margin:0 auto;max-width:640px;font-size:13.5px;line-height:1.6;text-align:center}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.show{opacity:1}
+@media(max-width:600px){
+ .hero{padding:44px 16px 26px}.wrap{padding:0 14px}
+ .grid{grid-template-columns:1fr 1fr;gap:10px}
+ .card{border-radius:14px}.card-body{padding:10px 11px 12px}.card-body h3{font-size:15px;margin-bottom:6px}
+ .chips{display:none}
+ .photos{grid-template-columns:repeat(3,1fr);gap:3px}.ph{border-radius:6px}
+ .arrow{display:none}
+ .day{padding-top:30px}.day-head h2{font-size:22px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="eyebrow">Jeju · December 2026</div>
+ <h1>우리의 제주</h1>
+ <p>스냅 촬영부터 눈 내린 마지막 날까지, 닷새의 기록</p>
+ <div class="stats"><div><b id="stPhotos"></b><span>사진</span></div><div><b id="stPlaces"></b><span>장소</span></div><div><b id="stScenes"></b><span>장면</span></div></div>
+</header>
+<p class="notice wrap" id="notice">사진이 보이지 않으면, 사진 폴더 공유를 받은 구글 계정으로 <b>drive.google.com</b>에 로그인한 뒤 이 페이지를 새로고침해 주세요.</p>
+<nav class="tabs"><div class="wrap" id="tabs"></div></nav>
+<main class="wrap" id="home"></main>
+<footer>← → 키로 넘기기 · F 키로 찜하기 · 폰에서는 옆으로 밀어서 넘겨요</footer>
+
+<section class="sheet" id="sheet">
+ <div class="sheet-top"><div class="wrap"><button class="back" id="sheetBack" aria-label="뒤로">←</button><div class="sheet-title"><small id="sheetDay"></small><b id="sheetName"></b></div></div>
+ <div class="scene-nav" id="sceneNav"></div></div>
+ <div class="wrap" id="sheetBody"></div>
+</section>
+
+<section class="viewer" id="viewer">
+ <div class="v-top"><button class="vbtn" id="vClose" aria-label="닫기">✕</button><div class="t"><b id="vTitle"></b><small id="vSub"></small></div>
+  <button class="vbtn" id="vLike">♡</button><button class="vbtn" id="vOpen" title="드라이브에서 열기">↗</button></div>
+ <div class="stage" id="stage"><img id="vImg" alt=""><canvas id="vCv"></canvas>
+  <div class="v-msg" id="vMsg"></div>
+  <button class="arrow l" id="vPrev" aria-label="이전">‹</button><button class="arrow r" id="vNext" aria-label="다음">›</button></div>
+ <div class="strip" id="strip"></div>
+</section>
+<div class="toast" id="toast"></div>
+
+<script>
+const S=[{"day":"12/23","name":"제주 도착 · 준비","subs":[{"name":"공항 도착","items":[["1iHwTLS9E_LYexxlXmrm6Tb5WjPJKVP-v","IMG_6976.HEIC","22:32","12/23"],["1rOhD_M3hUc7DgTbj1pONqoIED0hxhSqm","IMG_6980.HEIC","22:35","12/23"],["1aO80SbHPvcVRJpRkuyhfgfWGXD1CqBzp","IMG_6981.HEIC","22:36","12/23"]]},{"name":"부케 · 반지 준비","items":[["1JEYK59nAa-VX_OEBbTuACnSzpmq5WlCu","IMG_6983.HEIC","23:17","12/23"],["1L31TkkENcTWAMPdtlaH1RWqQ-f2fpZ2e","IMG_6985.HEIC","23:19","12/23"],["1uukq_ButDMHTtNrFIj-TXkoi6wF_Y05_","IMG_6986.HEIC","23:19","12/23"]]}]},{"day":"12/24 스냅","name":"삼나무 숲길","subs":[{"name":"출발 셀카","items":[["1LOSIHr_C0DzhrrBlqz1MMfpXZ2Io-97K","IMG_6994.HEIC","09:41","12/24"]]},{"name":"숲길 투샷","items":[["1C90oz4Myt9s5vMoXCcWjeEbPtSjHIUND","IMG_7010.JPG","10:22","12/24"],["1sq1qpbi8m8nHl1zrfQpyevy_cQOq5YMy","IMG_7011.HEIC","10:22","12/24"],["1-Ot3H1jgXjWQMGWa3MGpwbeFoTx-K2-s","IMG_7012.HEIC","10:22","12/24"],["1-RZPvj7vUhZFrTYCU8piF9wDhm8k-xPE","IMG_7033.HEIC","10:23","12/24"],["1uQdbpG-afn2HeU2ukkZUg1ogrv7ZZnaU","IMG_7035.HEIC","10:23","12/24"],["1MXc7UjZ8jnHPTj0Cz0oVjMQ7hHhDcAMS","IMG_7040.HEIC","10:23","12/24"],["1GhCyRl9Y4xIbuLyRKkx_lXkS_oDI7km4","IMG_7047.HEIC","10:23","12/24"],["1sFQQgq4YsxQgJcmESbVWhvD2n2nRaCsY","IMG_7107.HEIC","10:24","12/24"],["1A13BrpuiEExiEiTu7-mhAWoD2og_v9vt","IMG_7115.HEIC","10:25","12/24"],["1yvgatA_WvfmvvM2hqOtq9S1nhb8D2SZH","IMG_7121.HEIC","10:25","12/24"],["1RzQuEA61_yNbnAkYy_ioR3Hscc8NsMnr","IMG_7136.HEIC","10:25","12/24"],["159H9K6vz14A78HfA_WdfwyvlwXTMcotE","IMG_7137.HEIC","10:26","12/24"],["1L1ItnvGJQMvVKXogWv_K6lIsPCIckZrW","IMG_7141.HEIC","10:26","12/24"],["1sSqkYWNr8Jkk6ZKBDRNKV6OSrohs2aXD","IMG_7142.HEIC","10:26","12/24"],["1CylsfaeIhfoozJAYEcD0dzKgTP1qNVzc","IMG_7144.HEIC","10:26","12/24"],["1lt76YsrX7hBWaUL2_SsNUe3LsUMPnmZs","IMG_7145.HEIC","10:26","12/24"]]}]},{"day":"12/24 스냅","name":"동백 정원","subs":[{"name":"이동 셀카","items":[["1oigiHt5c58ljCTFghVnev7lAKpTeWB6f","IMG_7158.JPG","10:42","12/24"]]},{"name":"동백나무 사이 투샷","items":[["1q9PzciI_ryUqpCX6hjLDC3K6McN54n0N","IMG_7180.HEIC","11:17","12/24"],["1GyUL0TXo4-DDOShfYoARjVX2eksLb1AS","IMG_7189.HEIC","11:17","12/24"],["1Jor3Y6A95ezVIlPbYplnZ2-tgCgehBA8","IMG_7207.HEIC","11:18","12/24"],["19yJVZARPc2cTb6mcGcaz_3yyqZ7mj3w-","IMG_7208.HEIC","11:18","12/24"],["1akaahYI_VBXQsuoM1bmwJEI9nkrv6f4r","IMG_7216.HEIC","11:18","12/24"],["1GnPWnxS9qAFNY5ewQqm-lJWVid5LH2ZP","IMG_7217.HEIC","11:18","12/24"],["1cmHk8xVXF8fD_l_fvAoT_NdCDtmCyFiy","IMG_7354.HEIC","11:41","12/24"],["1cRYgbrY-XcX95xnyp5i60pZ0vJjACRGq","IMG_7355.HEIC","11:42","12/24"],["1C75VzOkvMt8xJz2rQ4bts6c5wzth9BYV","IMG_7388.HEIC","11:44","12/24"],["1g2AQAaWWG__xEaCNsjGlvD5zwebHOm28","IMG_7402.HEIC","11:44","12/24"]]},{"name":"반지 손샷","items":[["1ODP-jXOi0jFnaRRvEKqLXB3ORNbjVGG9","IMG_7225.HEIC","11:20","12/24"],["1rSifuM3nqsWcm1JfoGfyaDRsSzE2yysd","IMG_7240.HEIC","11:21","12/24"]]},{"name":"커다란 동백나무 앞","items":[["1AojjWAC6rHEJUIFc-1_kcIr2jtcf6C3X","IMG_7274.HEIC","11:30","12/24"],["1ljfi1qtD61kRZ8qCmDL2AdJmE9JLbCbL","IMG_7282.HEIC","11:30","12/24"],["15apr66SF6Svsl_xsD2953lwZ95oPk-w6","IMG_7290.HEIC","11:31","12/24"],["1oX4ZaoIWGZ53w_NeQxFxDtC2C31UrrYP","IMG_7296.HEIC","11:31","12/24"],["1v6VzWtc4a6LwVJwQ4mjGu-JEFiscxdXh","IMG_7301.HEIC","11:31","12/24"],["1l-8ORh7kGLvcKHD4K5Dy6Kj07UewYj1q","IMG_7310.HEIC","11:31","12/24"],["1mg8HvXsVlTIsubgIJroLhGBQWdLS9tOb","IMG_7316.HEIC","11:33","12/24"],["1wRSO7TCXY_iMCCwBTP6BWqPawePg06iL","IMG_7321.HEIC","11:33","12/24"]]},{"name":"동백 거울샷","items":[["1dkfLhdtUdX2Rs5DqeO3p2NlNMRO_L-mi","IMG_7404.HEIC","11:47","12/24"]]}]},{"day":"12/24 스냅","name":"초록 담장 골목","subs":[{"name":"","items":[["1Oh1Vy2wKKNTBcHS7gHFtDZjwJDh5l5Wd","IMG_7408.HEIC","12:24","12/24"],["13Mmma6HI0KWylXesjSnfmS2V4ktUSDI1","IMG_7424.HEIC","12:25","12/24"],["1h7i7hflsu9QBzVbju5VwCrFWIqahSFHz","IMG_7426.HEIC","12:25","12/24"],["1KvymMkfARUh-jjIibw05p-ypG0g4nRJM","IMG_7430.HEIC","12:25","12/24"],["1_NsZSyin1EcmhyXX3JnfLNH5_XNa6Cdv","IMG_7431.HEIC","12:25","12/24"],["1VHlR5R8Pp-68qapnvUoli_6qolWl3oLa","IMG_7432.HEIC","12:25","12/24"],["1oL8FmEynSLRATcPNb4pckLrt-mAz4ie_","IMG_7444.HEIC","12:26","12/24"],["1KpzXyL2tdYbxAkqGiz2hHTrb560Yq3LC","IMG_7446.HEIC","12:26","12/24"]]}]},{"day":"12/24 스냅","name":"점심 · 빵집","subs":[{"name":"","items":[["1rFIQ1-jPMPGPENgEMu0NRHqFs761tlZ1","IMG_7471.HEIC","12:48","12/24"],["1Lu1Mz4W9olLek-W9Y3FuJcehhq7XzUW_","IMG_7472.HEIC","12:51","12/24"],["1w9T90OD0isXIRnCtWsNGwCq7GiJwGcuy","IMG_7473.HEIC","13:26","12/24"],["1CvZYqJsyzKZgiMsX_61179pK03EAa5ej","IMG_7474.HEIC","13:31","12/24"]]}]},{"day":"12/24 스냅","name":"오름 언덕","subs":[{"name":"언덕 투샷","items":[["1MagGaJIaRU8HhgeLXxbkB5JYTo2Ez2Fd","IMG_7483.HEIC","14:44","12/24"],["1fFwPUn2gbJTavUmgSpIWKT24uYq40o9D","IMG_7487.HEIC","14:44","12/24"],["19j6xUam47h2MH3ruJdbPcZ-lGF_hj9zu","IMG_7489.HEIC","14:44","12/24"],["1fxPngYSkjVu0iX-TPAUc3o9LImHYioue","FullSizeRender.HEIC","14:44","12/24"],["10BsAGfPj2z92hlbZ3tUdkljVlXZ61K1F","IMG_7491.heic","14:44","12/24"],["18-znnaGhSB8Yh3REQfti1Rghi3I_H5cT","IMG_7493.HEIC","14:45","12/24"],["1org3VVPuMQPMl3PjQgSdBlNthcxif-Ta","IMG_7494.HEIC","14:45","12/24"],["1XNwysp5iSYydxpUl4KMg4P1eLHzjg30t","IMG_7516.HEIC","14:46","12/24"],["1pTd5YZAeGf22YPhnQNQAGmflVi2FRXoS","IMG_7521.HEIC","14:46","12/24"],["1JibF44RJjs7FAaip99LgvXD6vj-rZD47","IMG_7526.HEIC","14:46","12/24"],["15S9LlPnR3oDXDZAN092PLtjuREsmMf5w","IMG_7532.HEIC","14:49","12/24"],["1KeBdoZ09R7wo6AWRs7Syp8UDLrMHGM-G","IMG_7536.HEIC","14:49","12/24"],["1dJ8ccB5oXGZxXDvv7BAQL26fEfAWkmdN","IMG_7537.HEIC","14:49","12/24"],["1AXgJ3lEkg_0W8cYxl4M8YVQAE5I8vnQp","IMG_7539.HEIC","14:49","12/24"],["1r7okaIfNGLwYfxspUx5ZcGS3XJfRBoId","IMG_7562.HEIC","14:51","12/24"],["13xAeMps6L-phHRwxHkj5hEpyB3CDzQLY","IMG_7572.HEIC","14:51","12/24"]]},{"name":"키스샷","items":[["12SKLIuWp9mTajuEjD0esIGVae1-RJmsC","IMG_7615.HEIC","14:52","12/24"],["146DWUqf7Bj1UmQyJQTFRJYR8F6zsAv5f","IMG_7625.HEIC","14:52","12/24"],["1vYPIEw_9TXDLL4KGJP8CHhQY0xU84Rfy","IMG_7637.HEIC","14:53","12/24"]]},{"name":"발랄 포즈","items":[["1p8LhcCuY627pz3p94vOIjc-sbTEJPOKv","IMG_7654.HEIC","14:56","12/24"],["1t_Tzy7ovdnDGSjSnfR4jl4gc6Am6a_aT","IMG_7660.HEIC","14:56","12/24"],["1MJVLzQyix2z1xla4PdCByttWCn2M5MuQ","IMG_7661.HEIC","14:56","12/24"]]},{"name":"선글라스 반지 셀카","items":[["1GgGJ3NIdTGtNn0W1gLXg7QM7l5brkq-8","IMG_7672.HEIC","14:57","12/24"],["16R0B7QKejiyXopFUBKrNmx64XhTq_aN0","IMG_7679.HEIC","14:58","12/24"],["1fwNOzyAMbAU2vgL3MA0bX-DFdwuVLoPH","IMG_7695.HEIC","14:58","12/24"],["1OtwijZmj5s9uhpWYNpVSpm2hApkIFRc3","IMG_7709.HEIC","14:59","12/24"],["16Q_QKAsWbw-xIfoekvJItC5yApS7d38R","IMG_7750.HEIC","15:00","12/24"],["1eSFCT1HN2MZYfWPKoS7761hZEaTWERPH","IMG_7759.HEIC","15:00","12/24"]]}]},{"day":"12/24 스냅","name":"검은 드레스 · 바닷가","subs":[{"name":"바닷가 투샷","items":[["1qk4DM5BQ8QhB8jqCrWUApjzw7toeuodV","IMG_7778.JPG","17:07","12/24"],["10W74lRVx_TZ6htq2Tce52CdJXvtPVFUi","IMG_7812.JPG","17:14","12/24"],["1Cm3HplB7gR_DArGJRm_Jsrlk6mfN52M6","IMG_7822.JPG","17:15","12/24"],["1rVy3KLOeidLRMd_-KglRdXY3PIiR2LEu","IMG_7830.JPG","17:15","12/24"],["1F32dgIY6RfNEhvOjzMGlr8RNbwJD50fK","IMG_7851.JPG","17:16","12/24"],["1zOuh_PyUOxw_9ALFoibzWLcSpYGFZOWl","IMG_7862.JPG","17:16","12/24"],["1q0sKWrbVsEws8tVZCmFhgkTSsW5aCrMW","IMG_7869.JPG","17:16","12/24"]]},{"name":"신부 단독","items":[["1h_8C0JPGsM0u-xLjQ-8S44qL0A3NM7CK","IMG_7896.HEIC","17:18","12/24"],["15BT__eXUWUDaHcnqYxkNc48ySxPPr24m","IMG_7897.HEIC","17:18","12/24"],["1-mMVPrZq88OZotEmc_bEV2XLfVWsh0BX","IMG_7898.HEIC","17:18","12/24"],["1VzJ4EjgcjM3KRLMRd3wP4xg8xLelfGnk","IMG_7902.HEIC","17:18","12/24"]]}]},{"day":"12/24 스냅","name":"숙소 셀프 웨딩 (저녁)","subs":[{"name":"숙소 도착","items":[["1_Og507ZU97QsJ_rYAY-v94-nTvBHAt3I","IMG_7772.HEIC","15:55","12/24"]]},{"name":"침대 투샷","items":[["1ksZ6iM6M1wzg_ZQNO2KZestPvfYcfIe5","IMG_7906.HEIC","17:53","12/24"],["1UvMjUCopPgeFXHTlTzyybI4Cq6W4me7N","IMG_7911.JPEG","17:55","12/24"],["1xA986qRQbuhUobm8K2zeeYKMAnKI1nUe","IMG_7917.JPEG","",""],["17jG4i6TYQUQkx-nvqaFhrsva5IUajwqg","IMG_7967.JPEG","",""],["1SgKmsOeOkY0N1loOQ1ELd_eJo8XVgkPM","IMG_8028.JPEG","",""]]},{"name":"이불 셀카","items":[["1iSQHDeV56LheeKx25ug9cBm4IFFOkEo7","IMG_8289.JPEG","18:18","12/24"],["1NpkLtluM23ErAMtRffdH0wbMQ8JQ8In5","IMG_8358.JPEG","18:23","12/24"],["1LMrHX6TMlIiCqSqOoTzyxAes_vzy0ebM","IMG_8369 2.JPEG","18:24","12/24"],["1AMUnlWofTsz43n1v1d1NKFTc5cTQcdap","IMG_8295.JPEG","",""],["1GvBuZUoZHrT4SOveEjY8tNHH6qHG1g-W","IMG_8310.JPEG","",""],["18w-6GlfKN3UCPOleDEkdijjq3pPrMVGG","IMG_8359.JPEG","",""],["1aRENsAAyVfRnjs6EMGWl9p5e-lXU9Cf_","IMG_8369.JPEG","",""]]},{"name":"부케 셀카","items":[["1vLQ0Jz6ua7c4s4hS69UWGVRA20jADcbi","IMG_8405.HEIC","18:27","12/24"],["1RBAsQZxDBp0g167qZsB8MpG7_O8YLnvS","IMG_8484.JPEG","18:35","12/24"],["1JaYhCiP6gamGxoJzA5viXXFfBr7BDd0N","IMG_8512.JPEG","18:38","12/24"],["1sdxAe7JPtVLW6tKEr0emJkvIaAk80j2-","IMG_8521.JPEG","18:38","12/24"],["16yIDvYAKm7I7u6hqde_0wYvBoE5OBYLF","IMG_8535.JPEG","18:39","12/24"],["1YHZieHpt9gsVo1NaTj7__AG4HX-Nr4fY","IMG_8540.JPG","18:39","12/24"],["1j96Q9x6cM-rAF3eJ4qErNIV5FhNW7OQz","IMG_8186.JPEG","",""],["1_2pm3mlrXt04PJfmJvhYPM6VZJlegs1y","IMG_8190.JPEG","",""],["1_uFviFXx5Dz0pPnE0ezyjZxGo_Z5UJya","IMG_8250.JPEG","",""],["1wYxUMqLOH2_fewtkB5TJYXb55L46QhSi","IMG_8254.PNG","",""],["1RlhQnAl0ngg0H-x3Bjr8mtcWTgauWbfY","IMG_8260.JPEG","",""],["1zuEL6ZrRo_Ox9EfDkrXYHpl3nWHTF32j","IMG_8514.JPEG","",""],["1AnTNuFqs6YzAzlPh_tsToM9VSigi_YWE","IMG_8533.JPEG","",""]]},{"name":"반지 렌즈샷","items":[["1EfWgLlr7Gi2wWYp2j6CpcSe_9c3xGbO0","IMG_8617.JPG","18:43","12/24"],["1l-RbYk2Muj2KdB-VDqd2DLDCy-10Kccx","IMG_8629.JPEG","18:43","12/24"],["1ZaYMMdHpg4eYdwWKAlAi62LqETVLX37H","IMG_8663.JPEG","18:44","12/24"],["16JYb8jGwzqh0rMM156EvdH7l-V-Tfx_J","IMG_8663.JPG","18:44","12/24"],["1r9QsXQVdIMVCjH3mS5GpHwNJexkSf08N","IMG_8627.JPEG","",""],["1fKGFxJSZVpF7WDJlxQcEAe4XmpuVPZnJ","IMG_8629.PNG","",""],["1-C0Ylcfq8gUn3vxLRErkMvay7eYONDrS","IMG_8636.JPEG","",""],["1SyReqPUwUu3pk0wtEuzywWHkm7b4fSD1","IMG_8652.JPEG","",""],["1FvBUqFdyJ1Ij3_hO_R7Gxu8HKO2d6usm","IMG_8708.JPEG","",""],["1uGEhmVZF9FlDEGe9PuP62FkYkKWcZ8fX","IMG_8738.JPEG","",""]]},{"name":"09·04 풍선샷","items":[["1q2LW-rPhg5p8kyM952ZTidwgbffC-E3j","IMG_8990.HEIC","18:59","12/24"],["1Bi_scQ31UXvDia7LjWyvaqXAcSaQI9pV","IMG_8991.HEIC","19:00","12/24"],["1gzHeXgCNGPeEVSZ5UKKAlmmTtnULdYCb","IMG_8992.HEIC","19:00","12/24"],["1id8CeDzIMvqxrw45NwPeztgOI6Bh6OjF","IMG_9039.heic","19:08","12/24"],["1ijkFhFassproOUQ_MScV6J0KSwUYyrbV","IMG_9041.heic","19:09","12/24"],["1PeV7n9UQZgHRPljXFWXexqC1dUC9GlAK","IMG_9042.heic","19:09","12/24"],["10E-cNszbKKur2n0fND7U4taNWUk1g4Nc","IMG_9045.HEIC","19:10","12/24"]]},{"name":"거울 앞 전신샷","items":[["1PhGuQR26u02afdtVgo1CstHTKx0aTLPk","IMG_8901.JPEG","18:55","12/24"],["1ZtqypsTy5QFsPD2kfwp0V97d4bMLeBGS","IMG_8877.JPEG","",""],["1FJTCHJKM1lk91xqcAv4Gqne6FciaIXh7","IMG_8888.JPEG","",""],["1A2yXlkF8gL2MAux28teOo2c6CQgvWrcn","IMG_8915.JPEG","",""],["1ywCNVJoN7g2-UIkdLrLFs2g0nozf1KA9","IMG_8916.PNG","",""],["1x0-2QqLMQ09DX7RZQpuPriEl_L_-oMz0","IMG_8979.JPEG","",""]]},{"name":"크리스마스 트리","items":[["1svcX53wIULRekFx6hGDSGMC1_geATUQQ","IMG_9182.HEIC","21:05","12/24"]]}]},{"day":"12/25","name":"아침 식사","subs":[{"name":"","items":[["1jNIf-gO3nPfL541pxkWhNc_15KOdu8Kh","IMG_9183.HEIC","10:08","12/25"],["1UjSK5bfp2wAdPKvIN4NMMW8CSMJzSwaB","IMG_9294.HEIC","10:26","12/25"],["1Fg4--dOSN7U-hOC4oLDbCPPKkxqtE945","IMG_9295.HEIC","10:26","12/25"]]}]},{"day":"12/25","name":"카페","subs":[{"name":"","items":[["1GsZle-0CEEuUKlbCIUn-S6gdLm96_wgS","IMG_9296.HEIC","11:33","12/25"],["1OISdx1pYXTzQb8PqoNBZVLYodIMZKlpu","IMG_9297.HEIC","11:38","12/25"],["1auLnC05lrvxNLdz00ZgOpn8uOFFk6BZ3","IMG_9298.HEIC","11:39","12/25"]]}]},{"day":"12/25","name":"해리포터 카페 · 푸드트럭","subs":[{"name":"해리포터 카페","items":[["13UPe_NxsjNACI2NzhblG9-y4BJCbKOyf","IMG_9883.HEIC","13:15","12/25"],["19dO1fyoRxIrv91PrBryq89VLyX_CxI7_","IMG_9884.HEIC","13:28","12/25"],["1BpQS_xcSx-dc3ToM04crKqXMiMKAN_Bo","IMG_9885.HEIC","13:28","12/25"],["1R6v9Lph0I-wt_vY74ehIZXZCC4nJfJUJ","IMG_9886.HEIC","13:28","12/25"]]},{"name":"푸드트럭","items":[["1h_x-dMXac2K31_bmRzkEHVGKpuNn1vjz","IMG_9887.HEIC","13:28","12/25"],["1pmk0f8fBGIUhOm0xkO7d6M8XLh2CZR67","IMG_9888.HEIC","13:41","12/25"],["1Nz7UAG4K9ICSozqZMgXtMU6JGv9jdpuZ","IMG_9889.HEIC","13:41","12/25"]]}]},{"day":"12/25","name":"바다 · 하얀 성당","subs":[{"name":"겨울 바다","items":[["1sCp8GuAzhxwPH3Ni4l2ws292-aE6DLTG","IMG_9890.HEIC","14:48","12/25"]]},{"name":"하얀 성당","items":[["17h4tb6UvRjnyDOmCHGd3FhxcVJRA0kIw","IMG_9891.HEIC","15:17","12/25"],["1vkl6HlDA1OrjBZEwsKOxXzWYPNRkjCju","IMG_9907.JPG","15:18","12/25"],["1_vZLWk_8wsfZ8cy2rJpikCka6AUItV3G","IMG_9912.JPG","15:18","12/25"]]}]},{"day":"12/25","name":"저녁 (고깃집)","subs":[{"name":"","items":[["1_EYMTCsRQfLdOuVEOpZqp6WisIZZkl3H","IMG_9922.HEIC","18:29","12/25"]]}]},{"day":"12/25","name":"해리포터 야간 숲 전시","subs":[{"name":"입구","items":[["1-uf-xpKhzpnfPpkE3ER-uGxmpc4ovBwV","IMG_9924.HEIC","19:37","12/25"],["1MIELJHy4GBltVhU9N4MaGkaSyyu6knMu","IMG_9925.HEIC","19:38","12/25"],["1ENjwG683po-jRetp4lTSeAGKY310SBGc","IMG_9926.HEIC","19:39","12/25"],["1QQjWzR25kZnJj0EWU0FxSnki0qkn-BW3","IMG_9927.MOV","",""]]},{"name":"빛나는 구슬 포토존","items":[["1qlXLptesPS3s9gj4nErBo4VjnUzLntL4","IMG_9929.HEIC","19:49","12/25"],["1-3kHWsS0e_ui8E3UVLiXjiGh1DLkDVPE","IMG_9930.HEIC","19:49","12/25"],["13bYA7axtRh1tmD85bn3tujQcAx4H_TD5","IMG_9931.HEIC","19:49","12/25"],["1WnVbadFLXSwE-J1XpOe3KirBN8er_sJf","IMG_9932.HEIC","19:49","12/25"],["1r_IiknbUCGjbLbsnp1OBA-l4X87jwxYv","IMG_9933.HEIC","19:49","12/25"]]},{"name":"벤치 포토존","items":[["1LzeuA5oAENKCCAeRXCYmYV_P_s5hSyIq","IMG_9938.HEIC","19:59","12/25"],["13PC0DKB8V0a0yc1chkc3XbKfvp2Xs8A5","IMG_9939.HEIC","19:59","12/25"],["11xqTZ5YBKQvs0oS0WeDnYkhNPf2jDm7Q","IMG_9940.HEIC","19:59","12/25"]]},{"name":"숲속 전시","items":[["1LXJnBxayE-GRCO0Fo0uTHxGCiDQErohf","IMG_9928.HEIC","19:45","12/25"],["1pKpJvUlpP9DC23PFUQRqjBdnP6d6IPdw","IMG_9934.HEIC","19:56","12/25"],["1Wv-B1o8IRTQKpfWekd7clrWHSiALXAIK","IMG_9935.MOV","",""],["1ETMSco1pRPSY9XzYSuieXdZ55DDDim6G","IMG_9936.HEIC","19:57","12/25"],["1-6T_4hSSoNm4DrIn7ioNE2JeI_ENVpOq","IMG_9937.MOV","",""],["1FBJsUOBCY3X8wuhmjxRfvi9DHsmQ7Oc-","IMG_9941.HEIC","20:02","12/25"],["14q7RJG4I45VuPrkRp9RYk8tMyI0_ZDh_","IMG_9942.HEIC","20:02","12/25"],["1khA5paxbGiSMQm6kPMhKb_ZDw6c_ny_p","IMG_9943.MOV","",""],["1cPEJHm8O6FP0igXqPjJkbo_URfs35c8E","IMG_9944.HEIC","20:04","12/25"],["1ZnDdVzIaIMOkq83n2e3grAVpODP4ETQ6","IMG_9945.HEIC","20:06","12/25"],["12-MsWXhKbthN0LRlQWKoqqP4G8UwPKw7","IMG_9946.HEIC","20:06","12/25"],["1AqVyTx7iJMFo9DzoYHzvKIjDTjZ37odi","IMG_9947.MOV","",""],["1vqtR4Nqg07m_Q1U9zSen5hVrer7cIC6n","IMG_9948.HEIC","20:08","12/25"],["1p18L-gNM2tKLLbMLB8M-5X10CtZjj6JA","IMG_9949.HEIC","20:08","12/25"],["1ml2Rck6CmpP6D4wNze1jpvHh8kKSR-Ey","IMG_9950.HEIC","20:11","12/25"],["1SrzKNPRdnM5mx9ldcpMhwItJ3anSl3jz","IMG_9951.MOV","",""],["1Vrp-frdrMp8A1AIyv_QVgIkCucU9cTFs","IMG_9952.MOV","",""],["1hUWCO0nGCueJZj2elS1b9m8Dl-eQin9E","IMG_9953.HEIC","20:14","12/25"],["12-4WjV9NucTwPZVMa6LPKD-I1KyDdRgF","IMG_9954.HEIC","20:14","12/25"],["1G7s-69Jsjyk-nk-nmETuhnuCsNDOjgm0","IMG_9955.HEIC","20:15","12/25"],["17R-fN4LBbCj1r-V358Fag0s-ZQsCK4jA","IMG_9956.HEIC","20:16","12/25"],["134wxsWCSjqnxs9ubRgklDLKTdhFVwEvK","IMG_9957.HEIC","20:17","12/25"]]},{"name":"기념품 가게","items":[["1yGrWIQPCMlgJ0pP1EbcZjE1nRGpvbY2Z","IMG_9958.HEIC","20:30","12/25"]]}]},{"day":"12/25","name":"숙소 케이크","subs":[{"name":"","items":[["17il8BH1MXVSGPxjnzFN8fqpk-rWLCIv-","IMG_9962.HEIC","22:28","12/25"]]}]},{"day":"12/26","name":"눈 내린 하얀 집","subs":[{"name":"눈길","items":[["1Z1mqJirhNwiViGQjdRrVqlAtgHlW6tLa","IMG_9963.MOV","",""]]},{"name":"하얀 집 앞","items":[["17FWnng6cxu4XVPwcompHe6quE4VzBsWY","IMG_9984.JPG","09:59","12/26"],["1qhFf8XjPqKD-lxtsQ1VtMJiAnhRKMVma","IMG_0013.JPG","10:00","12/26"],["1pGMZ8arhlJ5wVJ0QTSBh3whZM5Ks0c0P","IMG_0032.jpg","10:00","12/26"],["1XCvkxDB2t9Mjde4n38Y-asFtG1R8XkhS","IMG_0046.jpg","10:01","12/26"],["1rhvlsxCsLs9q4XTKBAIFhZY5Oi28OKqH","IMG_0059.JPG","10:01","12/26"]]}]},{"day":"12/26","name":"점심 · 드라이브","subs":[{"name":"","items":[["1OdEjw6jY-r3LtL28QbUXYDFKmoUwBXyD","IMG_0065.HEIC","11:20","12/26"],["16ufgBHX4Pljzi4ey7V8CnL3N1lSmES7d","IMG_0066.HEIC","11:55","12/26"],["1S_8BWJhGMzYIQF3LaBlOZdwHVL7uWqY7","IMG_0068.HEIC","12:16","12/26"],["1tNHaYBGOfdZ16AunL1J3kJ2rS4UiwGjr","IMG_0069.HEIC","12:30","12/26"],["1bnMprQpDdisGwSyxl38AjhuL0lTyVrmr","IMG_0071.HEIC","12:59","12/26"]]}]},{"day":"12/26","name":"눈 오는 바닷가 전망","subs":[{"name":"바위산 풍경","items":[["1v3K_I93PIZPVPdBkGhmCWewt5KXF7iMX","IMG_0073.HEIC","14:01","12/26"]]},{"name":"눈 맞으며 셀카","items":[["1MFjuCpDSOimjscewPk8WRiMrN-2IN9oy","IMG_0074.JPG","14:10","12/26"],["173Fl1PY-RO06Kx3XIm3GY9aC6VWwAEw-","IMG_0084.JPG","14:10","12/26"],["1V4yZ7vW4NUcHVf6z7o_CfKXDkwn1arAV","IMG_0085.JPG","14:10","12/26"],["1lgUYSb1kDa3tHtBYLn6_54cyfi8lQL4d","IMG_0092.JPG","14:10","12/26"]]},{"name":"전망대 투샷","items":[["1Mm3N2BsgsYZHWbkctNMQKuM273_hsDk6","IMG_0094.JPG","14:10","12/26"],["1oMQiB14z7pRp0M7xMlyMhh72JEaZt6R5","IMG_0096.JPG","14:10","12/26"],["1wF2z4a8h_nwF1TPOVe-DPu9ppaofz0oG","IMG_0097.JPG","14:10","12/26"],["1XsZ5XrhgtbxXoXpISKeGS6Vvw-MXtIK2","IMG_0100.JPG","14:10","12/26"],["1WTltNrfMVTP2q1arvJb8n9Ck39R_UIQZ","IMG_0104.HEIC","14:10","12/26"],["1RCj3rNBPWS9KOXDCtrC2rorDpWmy95JL","IMG_0113.jpg","14:11","12/26"]]}]},{"day":"12/26","name":"저녁","subs":[{"name":"","items":[["1lLaHyEI_fNDzklK8sNToj9jdTQmfdxH1","IMG_0116.HEIC","15:34","12/26"],["118iBYImolhreZJumE6399afkSxXBqcs1","IMG_0118.HEIC","19:08","12/26"],["1rmzGEW50fl_Mn707pk0VNB-5YY4khOmJ","IMG_0119.MOV","",""]]}]},{"day":"12/27","name":"크리스마스 포토존","subs":[{"name":"","items":[["1dfRw2F9IdI7cqkdAVBGOvhoAdQ9cvTDV","IMG_0127.HEIC","10:06","12/27"],["1dQ0G94V-xjJH2mk_PKiAOHiLQKTyFhbU","IMG_0128.HEIC","10:06","12/27"],["1H03n0iGjZM16BPe0KUI06LmNtaIBf2cX","IMG_0129.HEIC","10:06","12/27"]]}]},{"day":"12/27","name":"눈길 · 바위산 앞","subs":[{"name":"눈길 투샷","items":[["1nzfB2w7E0kafwuqbflImTzkI6-PNW_I3","IMG_0130.HEIC","10:08","12/27"],["1F-nKuXyEELqueVXu2ZHisrtIxIuU-2TC","IMG_0132.JPG","10:19","12/27"],["11wirUtwnJqY32MlPARYRqNhmiSX-21M1","IMG_0146.JPG","10:19","12/27"],["1Wca_KVRmVX-1k8j-ps2t-w2VSdV2FbvP","IMG_0149.JPG","10:19","12/27"],["1OwumAQplXkroOkBFyUAzC8G2lFtCLez3","IMG_0154.JPG","10:19","12/27"],["18BHMOgHhBLU3UnN7OWpXrB-Ca7o5hMzZ","IMG_0165.JPG","10:20","12/27"],["13b5WMm3DUHm-0I1pi_6G7rAxR7P4jsK3","IMG_0177.JPG","10:20","12/27"],["1EwSLvMu9te9HlvhvHFH1XiOGlIzB48OX","IMG_0188.JPG","10:20","12/27"],["1mBsBZFJKFmXR18ApS6o8arn1GSGYPq0c","IMG_0191.JPG","10:20","12/27"],["19mp251VP-k7YVti8ylMShb4YRtEgG-5f","IMG_0199.JPG","10:20","12/27"],["1wQG2WxBZolYNW7u8VEBeCST0wqB2_2S8","IMG_0235.JPG","10:21","12/27"],["1BFCOXLfKLpghnRCBojDKF-PGl7lztp5K","IMG_0236.JPG","10:21","12/27"],["1UqADRTYBq7dbs4nu8-VzHufxpa-4EGon","IMG_0246.JPG","10:21","12/27"],["1M2d8Es9i0CLVPVf3ZenNGL27y-B1_U3v","IMG_0264.JPG","10:21","12/27"],["1dAPk3R-ZWnRewgrXbBt3hp7Wfj3KelYn","IMG_0266.JPG","10:21","12/27"],["1wgj5JCCnhRmP5tgyf1LguF2qTpWqspTU","IMG_0271.JPG","10:21","12/27"],["1zrcorQPlEZOMaJ6YuRwIhRHEpVhPAa2J","IMG_0272.JPG","10:21","12/27"],["1tEmzHQe2r5uR9EiBJJqEsDgIa6GI9VFN","IMG_0285.JPG","10:21","12/27"],["1fVB7Ozp4IfEdKnBI5iWWG8bTqMG6apRa","IMG_0292.JPG","10:22","12/27"],["1bevM6E8ktCvu33wAkeLf6sHE1zSzdasO","IMG_0301.JPG","10:22","12/27"],["1oBv-4qAzWDCq-_7l8eaRarQaNpCpOcBY","IMG_0302.JPG","10:22","12/27"],["17k16hMUe91QCrf3q-mGlF16nSH4DT9GR","IMG_0315.JPG","10:22","12/27"],["1qDCxI_ToO--bm1CpUyOH-ccFHNl9Zvfw","IMG_0357.JPG","10:23","12/27"],["1kLh7QUupYqXqGq3Sczk4uFIVjL7ausvI","IMG_0363.JPG","10:23","12/27"],["13-ICK0CFZ_qFU4_EsIbYPMuF0I_BLXUa","IMG_0365.JPG","10:23","12/27"]]},{"name":"가까이 투샷","items":[["1FNGZZHA9E_5eVqufpFJ0Utz4w7-4_fpu","IMG_0372.JPG","10:23","12/27"],["1UkgzP0NslK1ew3d1H-_rywlYuCQXUrHt","IMG_0375.JPG","10:23","12/27"],["14_0Rqq0wtX0hBe_ye1xjRC7Jkk-9_fOO","IMG_0381.JPG","10:23","12/27"],["1a4AjVGAd44eL14YDQplMXpt4IX1yt_km","IMG_0383.JPG","10:23","12/27"],["1uDfoCvsN1gJhu7IL_XK2sk7VzAYJKK5C","IMG_0384.JPG","10:23","12/27"]]},{"name":"셀카","items":[["1WxtSE1nzxZBk3E6ZeNyJxLSosi8rzFA1","IMG_0391.HEIC","10:24","12/27"]]},{"name":"라멘","items":[["1xmzyj44jxU34jjcrttwlfRje1vysiweZ","IMG_0392.HEIC","10:41","12/27"]]}]},{"day":"12/27","name":"눈밭 산자락","subs":[{"name":"산자락 눈밭","items":[["1mHxLMBXsT0ijX3m3NZQ0VtdJA6D9ktRJ","IMG_0394.HEIC","11:46","12/27"],["1SLOFXK-Bdgdw0_RmCzOuGADAsARLMqcI","IMG_0395.HEIC","11:46","12/27"],["1TUrPMspjrn3PtgbbG-VvlkElvUtwdj8F","IMG_0396.HEIC","11:46","12/27"],["1q2I6RN7xD2t9xvTy3uEMJtfshq0SCJVh","IMG_0397.HEIC","11:47","12/27"],["1iXsTq6ufx2vY1eDRN_X9A6GbAt1PguwX","IMG_0399.JPG","11:47","12/27"],["1dvjHhIYV7MNBhXI6dOnMMkfhN2aA7AuR","IMG_0417.JPG","11:47","12/27"],["1yftRkngz-HTTfIQZfWBYUWMn0Y0rYxva","IMG_0423.JPG","11:48","12/27"],["1ZMTHgNigeD_SGfcdxbib-At8B97dPQhq","IMG_0424.JPG","11:48","12/27"],["1_Slraon5B4ksoknWKrP_Rwv71G17CDf4","IMG_0428.JPG","11:48","12/27"],["1CGxdwF_wj8i6zMsdIb-HhixY2WJ1pY3N","IMG_0429.JPG","11:48","12/27"],["15oQfEiM44hofClmbj6i8OQ-G82KqHYMn","IMG_0438.JPG","11:48","12/27"],["1MosKfaZY4tqYSPNl4eUkLPCvmS2g7X_1","IMG_0439.JPG","11:48","12/27"],["1b0Z2NY8q4FjttqC0shR_AKuanQSy-Lra","IMG_0447.JPG","11:48","12/27"],["1OQT69eWFkahL77fj_CreuRuqoAmfzb5F","IMG_0452.JPG","11:48","12/27"],["15wneItzN3z7oEVOfpLn5rkHWOLKX6JIB","IMG_0453.JPG","11:48","12/27"],["1uDXHYiODBhU1cclDTXi1JfVsfZuyUm5j","IMG_0455.JPG","11:48","12/27"],["1PoRufiLseThOy6A_4jCTAxXfe81TBeeQ","IMG_0459.JPG","11:48","12/27"],["19WNIapYu6PdcJLjrS1N4Eq-lwVXiu3SC","IMG_0460.JPG","11:48","12/27"],["1B0lhQoq9KUONfV5jUrbMx90N3rlK9gYQ","IMG_0469.JPG","11:48","12/27"],["1d9kPwwezP-V79x-3TVm-HMNDgF9NV2tz","IMG_0484.JPG","11:49","12/27"],["1lKYnBaeQx3Vjcsq-mZfISTAatnD9GFGV","IMG_0489.JPG","11:49","12/27"],["1AIBVAIWPP2p-hhMtwM7ehFgjqBJlU3lh","IMG_0497.JPG","11:49","12/27"],["1LIZG7qTDznqZWupbZxIX_Yq7b7s7QOJy","IMG_0500.JPG","11:49","12/27"],["1Y8T5MNdmG733phZycgFmG4hOhlgFSf9H","IMG_0507.JPG","11:49","12/27"],["10yJdG3zTgSvTczwiO9_5qkZJ_0ZA_fUK","IMG_0508.JPG","11:50","12/27"],["1WSORhl0PnqsjZm8Qm21oEvBYlNzbcCkc","IMG_0517.JPG","11:50","12/27"],["1Hxi6Y7iNhydaSEN0XucDWJ-_6F_NOV2B","IMG_0519.HEIC","11:50","12/27"],["1_-tfj2ZrCrS_tCzxxe9yMSId4K_ZE7p6","IMG_0518.HEIC","11:50","12/27"]]},{"name":"탁 트인 눈밭","items":[["1GgvwG11dBOgTFETf9ZV7VZT3gzSb4Ozo","IMG_0523.HEIC","",""],["1Lg-lESIDDVCQS7ZC3rNP2wlxlUFe4uZU","IMG_0524.HEIC","",""],["1mmUaVsrDTrAOejUyg9FD2BghbAG0aubW","IMG_0532.HEIC","",""],["1LGnxJxXBbeIS_8KtJCvxV01Mvx1LKiot","IMG_0525.HEIC","11:51","12/27"],["1mrrw4_zg2sZTH4dGDD_pxj1VrDDOWGUn","IMG_0522.HEIC","11:51","12/27"],["14kR2k07rEN99jZI24D-rEtshFS9Au0MT","IMG_0520.HEIC","11:51","12/27"],["1vbe75bLwJabW4TyyIx9xD17QGw0iyfc2","IMG_0530.HEIC","11:52","12/27"],["1OpEJElORRHVpVdxp7UZhLkqVGGa4HEX4","IMG_0529.HEIC","11:52","12/27"],["1T8qVzRsTWnqKO_iM2ub9iQAKRygUtPj9","IMG_0528.HEIC","11:52","12/27"],["1IJ6tm-8dxmxkXNhH7YlsZHpprhuvbVfA","IMG_0526.HEIC","11:52","12/27"],["1Hd0f-TsuGEyKpKh63h9UwAxnLm6yCPGj","IMG_0531.HEIC","11:53","12/27"]]},{"name":"눈밭 풍경","items":[["1IrIaYcLKbcV77kb6qRu7cFrSBwfnQxDs","IMG_0533.HEIC","11:55","12/27"],["1etQuc7fV8fU5hNSTplXceFKEUBvF9Qx8","IMG_0545.HEIC","12:04","12/27"]]}]},{"day":"12/27","name":"돌담 · 오름 앞 커플샷","subs":[{"name":"오름 풍경","items":[["11HZY0LSXWDFuZobo9OoKwNUZuomHRmxA","IMG_0534.HEIC","12:00","12/27"],["1x-Yzle1kvnDEooorHUCgKkem-7ZcOOjh","IMG_0535.HEIC","12:00","12/27"],["1hQ1656NvaB8OGsclFiC4dtoo3Ek9X5--","IMG_0536.HEIC","12:01","12/27"],["1YtsAPTV8__juZfH9QxjW8A5CdBHh9Cg_","IMG_0543.HEIC","12:03","12/27"],["1bjmQn6Ab-T_dmxZoJ1mtVHShZsNfleOk","IMG_0670.HEIC","12:12","12/27"]]},{"name":"햇살 속 돌담 투샷","items":[["1n69R9EC3ddRUuEMq9GiljguChSsgx_Oe","IMG_0546.HEIC","12:04","12/27"],["1Xl5IP6uchIVIujo7olwSelboaYJLjdmE","IMG_0544.HEIC","12:04","12/27"],["1NiIAflq1SAhpa_k24o0yQA6VqY3aB9MW","IMG_0549.HEIC","12:04","12/27"],["1xb4qhgisLwT_Ul6NsVV-C8t8Mg-mYsRE","IMG_0548.HEIC","12:04","12/27"],["1AL29_zRdF-E3CNlPt90q_zEE-NeUD-Z6","IMG_0547.HEIC","12:04","12/27"],["17ofReeijCE3Jb2lEuLRoBZz6RZjHCI3K","IMG_0552.HEIC","12:05","12/27"],["1s_aVQ7Yu4jhXlK2Aq-SQYeKoeEgjstA_","IMG_0551.HEIC","12:05","12/27"],["1lsVYiGTye1hx4btV51OOHKKkabZ_6u8Z","IMG_0550.HEIC","12:05","12/27"],["1Ds3kyTapeJO-efr1rQqQi1VbrQCs24NZ","IMG_0553.HEIC","12:06","12/27"]]},{"name":"눈 위 손 사진","items":[["1qkgjrz5HEpomss8rYVO5m0vIzP5TA2C0","IMG_0561.HEIC","12:07","12/27"],["1YAI-sAXqDEBhr7Dz3_kwzbmfK87FZZUd","IMG_0563.HEIC","12:07","12/27"],["1nJRvRyFP3YjVX75nb44__Vm4qLO_E-Yl","IMG_0566.HEIC","12:07","12/27"],["1UkDQK-Itm7UyWBWed-K0T2d8X07o-7dA","IMG_0567.HEIC","12:07","12/27"],["10F35KI-w8s8_fGd0wM38lB_n75gzloaz","IMG_0573.HEIC","12:07","12/27"],["19Ouihw1TKnnLs2weZe_foJpMFIwIfuhu","IMG_0574.HEIC","12:07","12/27"],["1XUJZFff2a-SFyYCfrhS_Be8ilAvxZqA8","IMG_0558.HEIC","12:07","12/27"],["1JnQqaHmwv0ie_-_l9HyT51zyiuAhyzTK","IMG_0562.HEIC","12:07","12/27"],["15PRJfTnRkabkSGEQRXwPHRsoTZ_AEHLq","IMG_0560.HEIC","12:07","12/27"],["1eeGqcVigwNvkui0DwaDz75xYVPTD31Q3","IMG_0559.HEIC","12:07","12/27"]]},{"name":"구름과 오름 투샷","items":[["18RP_ji1RSxDpVp0RJQ-yzK-WtMYNBXIP","IMG_0585.JPG","12:10","12/27"],["1RfaO8ew5rs1S2oBFRefDjcjT_oQQh3oY","IMG_0586.JPG","12:10","12/27"],["1YJqf95nww1YrikiWTCqR5ifcw5zwMjp5","IMG_0593.JPG","12:10","12/27"],["17KfQDMZi4wuQdxSY_kBJ_NZvyYQTrZAg","IMG_0607.JPG","12:10","12/27"],["1r-lHszVhrN4N0vf5KA9oq_AXVqevtDif","IMG_0614.JPG","12:10","12/27"],["13kfCncxcQqA-Si_w6_IU5WnOVQCrpcnk","IMG_0625.JPG","12:10","12/27"],["1A_K2D4HczMZnIaoPNnLZqTYMfelIeWS-","IMG_0630.JPG","12:11","12/27"],["1SPXUyjkrubLpfSx4tZXh1oOCkvlXs8Xo","IMG_0631.JPG","12:11","12/27"],["1W3_gzhjwu69OcoWQDEMItmTKaO4t8O6O","IMG_0632.JPG","12:11","12/27"],["1xJQlmrVIQJSrkcARZ9MPDqMsKIlA2Nq_","IMG_0633.JPG","12:11","12/27"],["1ETq1uz0Q0VHV0rnqvIvvI_UnwO30RO2h","IMG_0645.JPG","12:11","12/27"],["16P4g22DZU-GiYWTrzmsgnbFGbknPgb-G","IMG_0656.JPG","12:11","12/27"],["1EEdweqiYnFUMHktyLKXsl8URzpP0e5Ze","IMG_0666.JPG","12:11","12/27"]]},{"name":"셀카","items":[["1FFovZUbvShcJc9x8lf1i3plUxEagb-BJ","IMG_0671.HEIC","12:46","12/27"]]}]},{"day":"12/27","name":"점심 · 귤밭 · 주황 오두막","subs":[{"name":"점심","items":[["1YzYWQqUG53Ad6z53Hz8y5YoY-5ouJ4yh","IMG_0674.HEIC","14:00","12/27"],["1KG3FyXuq8UT7or5YiBTON5F8roSn8lIB","IMG_0675.HEIC","14:00","12/27"],["1AvwqLUG6Yk-IrtZfNo0PbFGQi4Jclq-j","IMG_0676.HEIC","14:01","12/27"]]},{"name":"귤 따기","items":[["1YVwpc7rhdTn0wKYUyRMMW6MEGg-LQqR2","IMG_0679.HEIC","14:47","12/27"],["1MSqvT9LSN0PtJ5Zt0-Y6ndbvxFSfCXQw","IMG_0680.HEIC","14:48","12/27"],["1oUBQVEsJ3IF5Y4oVvjK2RKH1kb05orc8","IMG_0681.HEIC","14:48","12/27"],["1sM3C_4wa8HqsueXKbRp1Ww5w0qSNlA3K","IMG_0682.HEIC","14:48","12/27"]]},{"name":"겨울나무 앞","items":[["18Hgrj74IOM4JVKxS-SSHLmE4XaD5d-EV","IMG_0685.HEIC","14:51","12/27"],["1MeNXki0Z934E8NgNA2EUnpJLQuc_85UV","IMG_0687.HEIC","14:51","12/27"],["1l9OXkbnBdbXPczK0JV6eL7cd5RKD3PrB","IMG_0689.HEIC","14:51","12/27"]]},{"name":"주황 오두막","items":[["1DoXm0dy4rAU9yDRYFiMZNYkHACxVqUL6","IMG_0677.HEIC","14:41","12/27"],["1DzNs3RE__TbTFAThBljJRJh7pbtkv_eO","IMG_0690.HEIC","14:59","12/27"],["1RhmQNSSSGVtH9TEa_1zek4SX9HeeYPg7","IMG_0691.HEIC","14:59","12/27"],["1mcxQzkYzCuVVU5EjlFJfxaarUjfS1evF","IMG_0692.HEIC","14:59","12/27"],["1iRq9lhT7FalQuMRrub0ReHr2bBkJ6aEn","IMG_0693.HEIC","14:59","12/27"],["1nWk-7J0NgtXY_Oe4nbpwtu_0YrtEWfFF","IMG_0695.HEIC","14:59","12/27"],["1PXmqq1z01wQBerErVBx1DPLth0LCJRtc","IMG_0697.HEIC","14:59","12/27"],["1DO_npqiXFvOhlHJPMAhgYi983Bwt6rcN","IMG_0702.HEIC","14:59","12/27"],["1LuGeVy8W_SFADFQkfQAPNa5KC-MsKMw6","IMG_0704.HEIC","14:59","12/27"]]},{"name":"카페","items":[["1rgVTz3fzGzUyntXMfBg0UfgbwGayWhV0","IMG_0678.HEIC","14:44","12/27"],["13-bROfST52xcwWqpEQPtNA-qdCanepEm","IMG_0706.HEIC","15:03","12/27"],["1pvWzzfnZU6ZamM2tN5kw0RTqiXULJDUW","IMG_0707.HEIC","15:06","12/27"]]}]}];
+const $=id=>document.getElementById(id);
+const U=(id,w)=>'https://lh3.googleusercontent.com/d/'+id+'=w'+w;
+const all=[];
+S.forEach((p,pi)=>p.subs.forEach((sc,ci)=>sc.items.forEach((it,ii)=>all.push({pi,ci,ii,id:it[0],fn:it[1],t:it[2],d:it[3]}))));
+all.forEach((a,k)=>a.k=k);
+const placeFirst=S.map((_,pi)=>all.findIndex(a=>a.pi===pi));
+const days=[...new Set(S.map(p=>p.day))];
+const dayLabel={"12/23":"12월 23일 · 도착","12/24 스냅":"12월 24일 · 스냅 촬영","12/25":"12월 25일 · 크리스마스","12/26":"12월 26일","12/27":"12월 27일 · 눈 오는 날"};
+let fav=new Set(JSON.parse(localStorage.getItem('jeju_fav')||'[]'));
+const saveFav=()=>localStorage.setItem('jeju_fav',JSON.stringify([...fav]));
+const isVid=fn=>/\.mov$/i.test(fn);
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),1600)};
+
+$('stPhotos').textContent=all.length;$('stPlaces').textContent=S.length;$('stScenes').textContent=S.reduce((n,p)=>n+p.subs.length,0);
+
+/* ---------- home ---------- */
+let curDay='all';
+function coverOf(p){const its=p.subs.flatMap(s=>s.items).filter(i=>!isVid(i[1]));return (its[Math.floor(its.length*0.35)]||p.subs[0].items[0])[0]}
+function renderTabs(){const t=$('tabs');t.innerHTML='';
+ const mk=(key,label,cls)=>{const b=document.createElement('button');b.className='tab'+(cls?' '+cls:'')+(curDay===key?' on':'');b.textContent=label;b.onclick=()=>{curDay=key;renderTabs();renderHome();window.scrollTo({top:$('home').offsetTop-60,behavior:'smooth'})};t.appendChild(b)};
+ mk('all','전체');days.forEach(d=>mk(d,(dayLabel[d]||d).split(' · ')[0]));mk('fav','♥ 찜 '+fav.size,'fav')}
+function renderHome(){const h=$('home');h.innerHTML='';
+ if(curDay==='fav')return renderFav(h);
+ days.filter(d=>curDay==='all'||curDay===d).forEach(d=>{
+  const ps=S.map((p,pi)=>({p,pi})).filter(x=>x.p.day===d);
+  const sec=document.createElement('section');sec.className='day';
+  const n=ps.reduce((a,x)=>a+x.p.subs.reduce((b,s)=>b+s.items.length,0),0);
+  sec.innerHTML='<div class="day-head"><h2>'+(dayLabel[d]||d)+'</h2><span>'+ps.length+'곳 · '+n+'장</span></div>';
+  const g=document.createElement('div');g.className='grid';
+  ps.forEach(({p,pi})=>{const c=document.createElement('button');c.className='card';
+   const cnt=p.subs.reduce((b,s)=>b+s.items.length,0);
+   c.innerHTML='<div class="cover"><img loading="lazy" alt="" src="'+U(coverOf(p),600)+'"><span class="count">'+cnt+'장</span></div><div class="card-body"><h3>'+p.name+'</h3><div class="chips">'+(p.subs.length>1?p.subs.map(s=>'<span class="chip">'+s.name+'</span>').join(''):'')+'</div></div>';
+   c.querySelector('img').onerror=showNotice;
+   c.onclick=()=>openPlace(pi,true);g.appendChild(c)});
+  sec.appendChild(g);h.appendChild(sec)})}
+function renderFav(h){const L=all.filter(a=>fav.has(a.fn));
+ const sec=document.createElement('section');sec.className='day';
+ sec.innerHTML='<div class="day-head"><h2>찜한 사진</h2><span>'+L.length+'장</span></div>';
+ if(!L.length){sec.innerHTML+='<div class="empty">아직 찜한 사진이 없어요.<br>사진을 크게 보고 ♡ 를 눌러 보세요.</div>';h.appendChild(sec);return}
+ const box=document.createElement('div');box.className='copybox';
+ const txt=L.map(a=>S[a.pi].name+' / '+S[a.pi].subs[a.ci].name+'\t'+a.fn).join('\n');
+ box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>파일 이름 목록</b><button class="pill">복사하기</button></div><textarea readonly></textarea>';
+ box.querySelector('textarea').value=txt;box.querySelector('.pill').onclick=()=>{navigator.clipboard.writeText(txt).then(()=>toast('복사했어요'),()=>{box.querySelector('textarea').select();document.execCommand('copy');toast('복사했어요')})};
+ sec.appendChild(box);sec.appendChild(photoGrid(L));h.appendChild(sec)}
+function photoGrid(list){const g=document.createElement('div');g.className='photos';
+ list.forEach(a=>{const b=document.createElement('button');b.className='ph'+(fav.has(a.fn)?' faved':'');b.dataset.k=a.k;
+  b.innerHTML='<img loading="lazy" alt="" src="'+U(a.id,400)+'"><span class="heart">♥</span>'+(isVid(a.fn)?'<span class="vid">▶ 영상</span>':'');
+  b.onclick=()=>openViewer(a.k,list.map(x=>x.k));g.appendChild(b)});return g}
+let noticed=false;function showNotice(){if(noticed)return;noticed=true;$('notice').style.display='block'}
+
+/* ---------- place sheet ---------- */
+let curPlace=-1;
+function openPlace(pi,push){curPlace=pi;const p=S[pi];
+ $('sheetDay').textContent=dayLabel[p.day]||p.day;$('sheetName').textContent=p.name;
+ const nav=$('sceneNav'),body=$('sheetBody');nav.innerHTML='';body.innerHTML='';
+ const ks=all.filter(a=>a.pi===pi).map(a=>a.k);
+ p.subs.forEach((sc,ci)=>{const list=all.filter(a=>a.pi===pi&&a.ci===ci);
+  const s=document.createElement('div');s.className='scene';s.id='sc'+ci;
+  s.innerHTML='<h4>'+(sc.name||p.name)+'<span>'+list.length+'장</span></h4>';
+  const g=photoGrid(list);g.querySelectorAll('.ph').forEach(b=>b.onclick=()=>openViewer(+b.dataset.k,ks));
+  s.appendChild(g);body.appendChild(s);
+  if(p.subs.length>1){const c=document.createElement('button');c.className='tab';c.textContent=sc.name+' '+list.length;c.onclick=()=>{const el=$('sc'+ci);$('sheet').scrollTo({top:el.offsetTop-$('sheet').querySelector('.sheet-top').offsetHeight+4,behavior:'smooth'})};nav.appendChild(c)}});
+ nav.style.display=p.subs.length>1?'flex':'none';
+ if(pi<S.length-1){const nb=document.createElement('button');nb.className='next-place';nb.textContent='다음 장소 · '+S[pi+1].name+' →';nb.onclick=()=>openPlace(pi+1,false);body.appendChild(nb)}
+ const sh=$('sheet');sh.style.display='block';sh.scrollTop=0;document.body.style.overflow='hidden';
+ if(push)history.pushState({v:'place'},'')}
+function closePlace(){$('sheet').style.display='none';document.body.style.overflow='';curPlace=-1;renderTabs();renderHome()}
+$('sheetBack').onclick=()=>history.back();
+
+/* ---------- viewer ---------- */
+let seq=[],pos=0,tok=0,vOpen=false;
+const ld=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
+function openViewer(k,list){seq=list;pos=Math.max(0,list.indexOf(k));$('viewer').style.display='flex';vOpen=true;buildStrip();show();history.pushState({v:'viewer'},'')}
+function closeViewer(){$('viewer').style.display='none';vOpen=false;
+ document.querySelectorAll('.ph').forEach(b=>b.classList.toggle('faved',fav.has(all[+b.dataset.k].fn)))}
+function buildStrip(){const st=$('strip');st.innerHTML='';seq.forEach((k,i)=>{const im=new Image();im.loading='lazy';im.src=U(all[k].id,160);im.onclick=()=>{pos=i;show()};st.appendChild(im)})}
+function show(){const a=all[seq[pos]],p=S[a.pi],sc=p.subs[a.ci],my=++tok,img=$('vImg'),cv=$('vCv');
+ $('vTitle').textContent=p.name+(sc.name?' · '+sc.name:'');
+ $('vSub').textContent=(pos+1)+' / '+seq.length+'   '+(a.t?(a.d+' '+a.t):'')+(isVid(a.fn)?'   ▶ 영상은 ↗ 버튼으로 재생':'');
+ $('vLike').textContent=fav.has(a.fn)?'♥':'♡';$('vLike').classList.toggle('liked',fav.has(a.fn));
+ $('vMsg').style.display='none';
+ const sm=ld(U(a.id,400)),lg=ld(U(a.id,1800));
+ sm.then(s=>{if(my!==tok)return;cv.style.display='none';img.className='soft';img.src=s.src;img.style.display=''}).catch(()=>{});
+ Promise.all([sm,lg]).then(([s,l])=>{if(my!==tok)return;
+  if((s.naturalHeight>s.naturalWidth)!==(l.naturalHeight>l.naturalWidth)){cv.width=l.naturalHeight;cv.height=l.naturalWidth;const c=cv.getContext('2d');c.translate(cv.width,0);c.rotate(Math.PI/2);c.drawImage(l,0,0);cv.style.display='';img.style.display='none'}
+  else{img.className='';img.src=l.src;img.style.display='';cv.style.display='none'}
+ }).catch(()=>{if(my!==tok)return;sm.catch(()=>{img.style.display='none';cv.style.display='none';$('vMsg').innerHTML='사진을 불러오지 못했어요.<br>사진 폴더 공유를 받은 구글 계정으로 drive.google.com 에 로그인해 주세요.';$('vMsg').style.display='flex'})});
+ const st=$('strip');[...st.children].forEach((e,i)=>e.classList.toggle('on',i===pos));const on=st.children[pos];if(on)on.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+ [1,2].forEach(d=>{const n=seq[pos+d];if(n!==undefined){new Image().src=U(all[n].id,400);new Image().src=U(all[n].id,1800)}})}
+const step=d=>{const n=pos+d;if(n<0||n>=seq.length){toast(n<0?'첫 사진이에요':'마지막 사진이에요');return}pos=n;show()};
+function like(){const a=all[seq[pos]];if(fav.has(a.fn)){fav.delete(a.fn);toast('찜을 해제했어요')}else{fav.add(a.fn);toast('찜했어요 ♥')}saveFav();show();renderTabs()}
+$('vPrev').onclick=()=>step(-1);$('vNext').onclick=()=>step(1);$('vLike').onclick=like;$('vClose').onclick=()=>history.back();
+$('vOpen').onclick=()=>window.open('https://drive.google.com/file/d/'+all[seq[pos]].id+'/view','_blank');
+let sx=null,sy=null;const stg=$('stage');
+stg.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+stg.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+ if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1);else if(dy>90&&Math.abs(dy)>Math.abs(dx))history.back();sx=null});
+document.addEventListener('keydown',e=>{if(!vOpen){if(e.key==='Escape'&&curPlace>=0)history.back();return}
+ if(e.key==='ArrowRight'){e.preventDefault();step(1)}else if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}
+ else if(e.key==='f'||e.key==='F')like();else if(e.key==='Escape')history.back()});
+window.addEventListener('popstate',()=>{if(vOpen)closeViewer();else if(curPlace>=0)closePlace()});
+
+renderTabs();renderHome();
+</script>
+</body>
+</html>
