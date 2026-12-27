@@ -92,7 +92,11 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:56px 20px 70px}
 .vbtn{border:0;background:rgba(255,255,255,.1);color:#fff;height:38px;min-width:38px;padding:0 12px;border-radius:999px;font-size:14px}
 .vbtn:hover{background:rgba(255,255,255,.18)}
 .vbtn.liked{background:var(--accent)}
-.stage{flex:1;position:relative;min-height:0;touch-action:pan-y}
+.stage{flex:1;position:relative;min-height:0;touch-action:none;overflow:hidden}
+.stage img,.stage canvas{transform-origin:50% 50%;will-change:transform}
+.stage.anim img,.stage.anim canvas{transition:transform .22s ease}
+.stage.zoomed{cursor:grab}
+.stage .arrow,.stage .v-msg{z-index:2}
 .stage img,.stage canvas{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%}
 .stage img.soft{width:100%;height:100%;object-fit:contain;filter:blur(2px)}
 .arrow{position:absolute;top:50%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.08);color:#fff;width:48px;height:48px;border-radius:50%;font-size:22px}
@@ -338,11 +342,11 @@ $('sheetBack').onclick=()=>history.back();
 /* ---------- viewer ---------- */
 let seq=[],pos=0,tok=0,vOpen=false;
 const ld=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
-function openViewer(k,list){seq=list;pos=Math.max(0,list.indexOf(k));$('viewer').style.display='flex';vOpen=true;buildStrip();show();history.pushState({v:'viewer'},'')}
+function openViewer(k,list){if(!localStorage.jeju_zoomhint){localStorage.jeju_zoomhint=1;setTimeout(()=>toast(matchMedia('(pointer:coarse)').matches?'두 손가락으로 벌리면 확대, 두 번 톡 치면 확대/원래대로':'더블클릭이나 휠로 확대할 수 있어요'),600)}seq=list;pos=Math.max(0,list.indexOf(k));$('viewer').style.display='flex';vOpen=true;buildStrip();show();history.pushState({v:'viewer'},'')}
 function closeViewer(){flushNote();$('viewer').style.display='none';vOpen=false;
  refreshMarks()}
 function buildStrip(){const st=$('strip');st.innerHTML='';seq.forEach((k,i)=>{const im=new Image();im.loading='lazy';im.src=U(all[k].id,160);im.onclick=()=>{pos=i;show()};st.appendChild(im)})}
-function show(){if(typeof flushNote==='function')flushNote();const a=all[seq[pos]],p=S[a.pi],sc=p.subs[a.ci],my=++tok,img=$('vImg'),cv=$('vCv');
+function show(){if(typeof flushNote==='function')flushNote();if(typeof zReset==='function')zReset();const a=all[seq[pos]],p=S[a.pi],sc=p.subs[a.ci],my=++tok,img=$('vImg'),cv=$('vCv');
  $('vTitle').textContent=p.name+(sc.name?' · '+sc.name:'');
  $('vSub').textContent=(pos+1)+' / '+seq.length+'   '+(a.t?(a.d+' '+a.t):'')+(isVid(a.fn)?'   ▶ 영상은 ↗ 버튼으로 재생':'');
  updLike();renderNote(true);
@@ -387,10 +391,39 @@ function like(){if(!me){$('whoModal').style.display='flex';return}const a=all[se
  toast(on?'찜했어요 ♥':'찜을 해제했어요');updLike();renderTabs()}
 $('vPrev').onclick=()=>step(-1);$('vNext').onclick=()=>step(1);$('vLike').onclick=like;$('vClose').onclick=()=>history.back();
 $('vOpen').onclick=()=>window.open('https://drive.google.com/file/d/'+all[seq[pos]].id+'/view','_blank');
-let sx=null,sy=null;const stg=$('stage');
-stg.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-stg.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+let sx=null,sy=null,pinched=false,lastTap=0,lastTapX=0,lastTapY=0,pin=null,pan=null;const stg=$('stage');
+let Z={s:1,x:0,y:0};
+function zApply(anim){stg.classList.toggle('anim',!!anim);stg.classList.toggle('zoomed',Z.s>1.01);const tf=Z.s>1.001?`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`:'';$('vImg').style.transform=tf;$('vCv').style.transform=tf;if(anim)setTimeout(()=>stg.classList.remove('anim'),240)}
+function zClamp(){Z.s=Math.min(5,Math.max(1,Z.s));const r=stg.getBoundingClientRect(),mx=(Z.s-1)*r.width/2,my=(Z.s-1)*r.height/2;Z.x=Math.min(mx,Math.max(-mx,Z.x));Z.y=Math.min(my,Math.max(-my,Z.y));if(Z.s<=1.01)Z={s:1,x:0,y:0}}
+function zReset(){Z={s:1,x:0,y:0};zApply(false)}
+function zAt(cx,cy,ns,anim){const r=stg.getBoundingClientRect(),ox=cx-r.left-r.width/2,oy=cy-r.top-r.height/2,px=(ox-Z.x)/Z.s,py=(oy-Z.y)/Z.s;Z.s=ns;Z.x=ox-px*ns;Z.y=oy-py*ns;zClamp();zApply(anim)}
+function zToggle(cx,cy){if(Z.s>1.01){Z={s:1,x:0,y:0};zApply(true)}else zAt(cx,cy,2.5,true)}
+const dist=(a,b)=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+stg.addEventListener('touchstart',e=>{
+ if(e.target.closest('button,a,textarea,input')){sx=null;return}
+ if(e.touches.length>=2){const a=e.touches[0],b=e.touches[1],r=stg.getBoundingClientRect();pinched=true;sx=null;pan=null;
+  const mx=(a.clientX+b.clientX)/2,my=(a.clientY+b.clientY)/2;pin={d0:dist(a,b),s0:Z.s,px:(mx-r.left-r.width/2-Z.x)/Z.s,py:(my-r.top-r.height/2-Z.y)/Z.s};return}
+ const t0=e.touches[0];sx=t0.clientX;sy=t0.clientY;
+ if(Z.s>1.01)pan={x0:Z.x,y0:Z.y,sx,sy};
+ const now=Date.now();if(now-lastTap<300&&Math.hypot(sx-lastTapX,sy-lastTapY)<40){e.preventDefault();zToggle(sx,sy);lastTap=0;sx=null;pan=null;pinched=true;return}
+ lastTap=now;lastTapX=sx;lastTapY=sy},{passive:false});
+stg.addEventListener('touchmove',e=>{
+ if(e.target.closest('button,a,textarea,input'))return;
+ if(pin&&e.touches.length>=2){e.preventDefault();const a=e.touches[0],b=e.touches[1],r=stg.getBoundingClientRect(),mx=(a.clientX+b.clientX)/2,my=(a.clientY+b.clientY)/2;
+  const ns=Math.min(5,Math.max(1,pin.s0*dist(a,b)/pin.d0));Z.s=ns;Z.x=mx-r.left-r.width/2-pin.px*ns;Z.y=my-r.top-r.height/2-pin.py*ns;zClamp();zApply(false);return}
+ if(pan&&e.touches.length===1){e.preventDefault();const t1=e.touches[0];Z.x=pan.x0+t1.clientX-pan.sx;Z.y=pan.y0+t1.clientY-pan.sy;zClamp();zApply(false)}
+ else e.preventDefault()},{passive:false});
+stg.addEventListener('touchend',e=>{
+ if(e.touches.length<2)pin=null;
+ if(e.touches.length===0){const wasP=pinched;pinched=false;if(Z.s<=1.01&&Z.s!==1){zReset()}
+  if(wasP||pan||Z.s>1.01){pan=null;sx=null;return}}
+ if(sx===null||e.touches.length)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1);else if(dy>90&&Math.abs(dy)>Math.abs(dx))history.back();sx=null});
+stg.addEventListener('dblclick',e=>{if(e.target.closest('button,a'))return;if(e.pointerType==='touch')return;zToggle(e.clientX,e.clientY)});
+stg.addEventListener('wheel',e=>{if(!vOpen)return;e.preventDefault();zAt(e.clientX,e.clientY,Z.s*Math.exp(-e.deltaY*(e.ctrlKey?0.01:0.002)),false)},{passive:false});
+let md=null;stg.addEventListener('mousedown',e=>{if(Z.s>1.01){md={x0:Z.x,y0:Z.y,sx:e.clientX,sy:e.clientY};e.preventDefault()}});
+window.addEventListener('mousemove',e=>{if(!md)return;Z.x=md.x0+e.clientX-md.sx;Z.y=md.y0+e.clientY-md.sy;zClamp();zApply(false)});
+window.addEventListener('mouseup',()=>{md=null});
 document.addEventListener('keydown',e=>{if(/TEXTAREA|INPUT/.test(e.target.tagName)){if(e.key==='Escape')e.target.blur();return}
  if(vOpen&&(e.key==='n'||e.key==='N')){openNote(!noteOpen);return}
  if(!vOpen){if(e.key==='Escape'&&curPlace>=0)history.back();return}
